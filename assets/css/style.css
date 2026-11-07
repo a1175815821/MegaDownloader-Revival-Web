@@ -880,7 +880,8 @@ html.js [data-reveal].in{opacity:1;translate:0 0}
 .story .watermark{display:none}
 .story-layout .sec-title .grad-text{animation:none;background-position:50% 50%}
 .story-layout{display:grid;grid-template-columns:minmax(320px,400px) minmax(0,1fr);gap:64px;align-items:start;padding:100px 0 0}
-.story-layout .sec-head{padding:0;position:sticky;top:calc(var(--nav-h) + 40px)}
+/* 左栏是普通静态内容：不用 sticky，避免大字悬浮在视口、末尾又被顶走 */
+.story-layout .sec-head{padding:0}
 .story-layout .sec-title{font-size:clamp(32px,3.1vw,44px);line-height:1.22}
 .story-layout .sec-title::after{content:"";display:block;width:44px;height:2px;margin-top:18px;border-radius:2px;background:var(--grad)}
 .story-layout .sec-desc{margin-top:14px;max-width:400px;font-size:15px;line-height:1.8}
@@ -895,7 +896,6 @@ html.js [data-reveal].in{opacity:1;translate:0 0}
 }
 @media (max-width:900px){
   .story-layout{grid-template-columns:1fr;gap:32px;padding:76px 0 0}
-  .story-layout .sec-head{position:static}
   .story-layout .sec-desc{max-width:660px}
 }
 
