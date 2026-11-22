@@ -347,6 +347,30 @@ test('the 2.6 workbench demo switches modes and keeps selection maths consistent
   } finally { await context.close(); }
 });
 
+test('cloud drive demo toggles rows and keeps the selected count in sync', async () => {
+  const { context, page } = await setup();
+  try {
+    await page.locator('[data-wb-mode="drive"]').click();
+    assert.equal(await page.locator('.wb-view[data-view="drive"]').isVisible(), true);
+    assert.equal(await page.locator('[data-drive-count]').textContent(), '2');
+    await page.locator('.wb-ditem').nth(2).click();
+    assert.equal(await page.locator('[data-drive-count]').textContent(), '3');
+    assert.equal(await page.locator('.wb-ditem').nth(2).locator('.cbx').textContent(), '✓');
+    await page.locator('.wb-ditem').first().click();
+    assert.equal(await page.locator('[data-drive-count]').textContent(), '2');
+    assert.equal(await page.locator('.wb-ditem').first().locator('.cbx').textContent(), '');
+    await page.locator('.wb-ditem').nth(3).focus();
+    await page.keyboard.press('Space');
+    assert.equal(await page.locator('[data-drive-count]').textContent(), '3');
+    assert.equal(await page.locator('.wb-ditem').nth(3).getAttribute('aria-checked'), 'true');
+    await page.locator('#wbDriveAdd').click();
+    assert.match(await page.locator('#wbToast').textContent(), /3 个文件/);
+    await page.locator('#langBtn').click();
+    assert.equal(await page.locator('[data-i18n="wb.dBtn"]').textContent(), 'Download from drive');
+    assert.equal(await page.locator('[data-i18n="mock.id1"]').first().textContent(), 'Work');
+  } finally { await context.close(); }
+});
+
 test('file tree supports keyboard selection, mixed state and full-path filtering', async () => {
   const { context, page } = await setup();
   try {
@@ -378,7 +402,7 @@ test('screenshots follow the site theme and fall back when one image is missing'
     await page.locator('#themeBtn').click();
     await page.waitForFunction(() => new URL(document.querySelector('.shot img').src).pathname.endsWith('workbench-light.png'));
     assert.equal(new URL(await images.nth(1).getAttribute('src'), origin).pathname, '/assets/img/preflight.png');
-    assert.equal(await page.locator('.shot[hidden]').count(), 1);
+    assert.equal(await page.locator('.shot[hidden]').count(), 3);
   } finally { await context.close(); }
 });
 
@@ -391,17 +415,18 @@ test('bundled native screenshots load in both themes with full-size links and tr
       if (theme === 'light') await page.locator('#themeBtn').click();
       await page.waitForFunction(theme => [...document.querySelectorAll('.shot img')].every(img =>
         img.complete && img.naturalWidth > 0 &&
-        (new URL(img.src).pathname.endsWith('preflight.png') || new URL(img.src).pathname.endsWith(`-${theme}.png`))), theme);
+        (new URL(img.src).pathname.endsWith('preflight.png') || new URL(img.src).pathname.endsWith('mega-drive.png') ||
+          new URL(img.src).pathname.endsWith('mega-account.png') || new URL(img.src).pathname.endsWith(`-${theme}.png`))), theme);
       const captures = await page.locator('.shot').evaluateAll(figures => figures.map(fig => {
         const img = fig.querySelector('img');
         return { hidden: fig.hidden, width: img.naturalWidth, linked: fig.querySelector('a').href === img.src };
       }));
-      assert.equal(captures.length, 3);
+      assert.equal(captures.length, 5);
       assert.ok(captures.every(capture => !capture.hidden && capture.width > 800 && capture.linked));
     }
     const originalAlt = await page.locator('.shot img').first().getAttribute('alt');
     await page.locator('#langBtn').click();
-    assert.equal(await page.locator('.shot img').first().getAttribute('alt'), 'Workbench');
+    assert.equal(await page.locator('.shot img').first().getAttribute('alt'), 'Workbench · download identity');
     await page.locator('#langBtn').click();
     assert.equal(await page.locator('.shot img').first().getAttribute('alt'), originalAlt);
   } finally { await context.close(); }
@@ -485,12 +510,12 @@ test('workbench tabs support arrow keys, Home and End with one tab stop', async 
     assert.equal(await page.locator('.wb-tab[tabindex="0"]').count(), 1);
     assert.equal(await page.locator('#wbDemo').getAttribute('aria-labelledby'), 'wb-tab-tree');
     await page.keyboard.press('End');
-    assert.equal(await page.locator('#wb-tab-schedule').getAttribute('aria-selected'), 'true');
-    assert.equal(await page.locator('.wb-view[data-view="sched"]').isVisible(), true);
+    assert.equal(await page.locator('#wb-tab-drive').getAttribute('aria-selected'), 'true');
+    assert.equal(await page.locator('.wb-view[data-view="drive"]').isVisible(), true);
     await page.keyboard.press('Home');
     assert.equal(await page.locator('#wb-tab-flow').getAttribute('aria-selected'), 'true');
     await page.keyboard.press('ArrowLeft');
-    assert.equal(await page.locator('#wb-tab-schedule').getAttribute('aria-selected'), 'true');
+    assert.equal(await page.locator('#wb-tab-drive').getAttribute('aria-selected'), 'true');
   } finally { await context.close(); }
 });
 

@@ -4,7 +4,7 @@
 
 ## English
 
-The official landing page for MegaDownloader Revival — updated for 2.6.2 with safer downloads, automatic file-lock recovery, background queue restoration and Russian support. Static files, no build step.
+The official landing page for MegaDownloader Revival — updated for 2.6.5 with MEGA accounts, cloud-drive browsing, resumable private downloads and quota rotation across accounts. Static files, no build step.
 
 Cloudflare deployment is configured in `wrangler.jsonc`. `.assetsignore` lists the public website files, excluding development dependencies, tests, and local working data from uploads.
 
@@ -39,18 +39,21 @@ Successful values are saved per field. Failed or rate-limited requests keep the 
 | File tree · tri-state | Click any row or checkbox to tick it; folder checkboxes recompute to checked / partial / empty and the selected file count and size follow |
 | Ctrl+F task search | Types into a real input; rows filter live on package name, filename and path, `Esc` clears and restores the queue |
 | Scheduled downloads | Shows the daily window, cross-midnight / pause-at-end / restart-persistence toggles and the next-run strip |
+| Cloud drive | Browse a signed-in drive, tick rows to update the selected count, and see files already queued |
 
 The panel is decorative only: nothing is downloaded, stored, or sent anywhere. All text is bilingual and the whole section degrades to a static layout with `prefers-reduced-motion`.
 
-### 2.6.2 release content and native screenshots
+### 2.6.5 release content and native screenshots
 
-Curated copy follows the main repository's [v2.6.2 release](https://github.com/a1175815821/MegaDownloader-Revival/releases/tag/v2.6.2) and changelog at commit `cf09ad35a848bc8f18c35fbfb7c0877ec60cacc5` (2026-11-05). The page covers safe deletion and resume, recovery after temporary file locks, background queue loading, 11 UI languages and upgrade behavior. The 2.6 interactive demo remains an illustration of the original workbench features.
+Curated copy follows the main repository's [v2.6.5 release](https://github.com/a1175815821/MegaDownloader-Revival/releases/tag/v2.6.5) (2026-11-22). The page covers multi-account sign-in and per-task download identity, cloud-drive browsing, resumable private downloads with whole-file MetaMAC verification, quota rotation and the eight review fixes, plus short cards for 2.6.4 and 2.6.3. The 2.6 interactive demo remains an illustration of the original workbench features, now with a fifth cloud-drive tour entry.
 
-The bundled images come unchanged from that commit's `docs/screenshots/` directory; Git blob hashes were checked during import. These are native WinForms windows with demonstration data in Simplified Chinese, not live downloads or user accounts.
+The bundled images come unchanged from that tag's `docs/screenshots/` directory. These are native WinForms windows with demonstration data in Simplified Chinese, not live downloads or real accounts.
 
 | Website file in `assets/img/` | Main repository source |
 | --- | --- |
 | `workbench-dark.png` / `workbench-light.png` | `main-dark.png` / `main-light.png` |
+| `mega-drive.png` | `mega-drive.png` |
+| `mega-account.png` | `mega-account.png` |
 | `preflight.png` | `preflight.png` (light theme only) |
 | `settings-dark.png` / `settings-light.png` | `settings-dark.png` / `settings-general.png` |
 
@@ -77,7 +80,7 @@ To use an installed Chrome instead, set `PLAYWRIGHT_CHANNEL=chrome` before runni
 | `index.html` | markup only — structure and copy |
 | `assets/css/style.css` | all styles (design system, components, workbench demo, motion) |
 | `assets/js/main.js` | all logic (i18n, theme, GitHub sync, canvas FX, live demo, workbench tour, screenshot probes) |
-| `assets/img/` | bundled 2.6.2 native screenshots — see the source mapping above |
+| `assets/img/` | bundled 2.6.5 native screenshots — see the source mapping above |
 | `og.png` | 1200×630 share card used by the `og:image` / `twitter:image` tags |
 | `scripts/generate-og.cjs` | local HTML renderer for the share card (not uploaded) |
 | `_headers` | security & cache headers (CSP allows Google Fonts + api.github.com, images are same-origin) |
@@ -87,10 +90,10 @@ To use an installed Chrome instead, set `PLAYWRIGHT_CHANNEL=chrome` before runni
 
 - Dark/light themes (system-following + manual), zh/en bilingual (browser detection + toggle), mobile section navigation and keyboard-operable workbench tabs
 - Live GitHub sync: stars / total downloads (5-minute checks), latest stable version / package metadata (6-hour cache), last-successful-data fallback
-- Interactive 2.6 workbench recreation: two-step add, tri-state file tree, live task search, schedule panel
+- Interactive 2.6 workbench recreation: two-step add, tri-state file tree, live task search, schedule panel, cloud-drive browsing
 - Scoped performance comparison: median queue recovery and UI preparation 3.69 s → 1.33 s, using the same isolated 679-task queue and five alternating runs per build. This is not full process cold start or network throughput; the page links to the upstream measurement report.
 - Pure-canvas FX: particle network with download beams, live demo download window (3D tilt, throughput graph, quota countdown), decrypt-style headline
-- 2.6.2 release highlights and native screenshot gallery, `prefers-reduced-motion` fully respected, mobile sticky download bar, JSON-LD structured data
+- 2.6.5 release highlights and native screenshot gallery, `prefers-reduced-motion` fully respected, mobile sticky download bar, JSON-LD structured data
 
 Decorative canvas and demo updates stop outside the viewport or while the page is hidden; active canvas loops are capped at 30 FPS, pointer glow stops after settling, and scroll work is batched per frame.
 
@@ -100,7 +103,7 @@ Decorative canvas and demo updates stop outside the viewport or while the page i
 
 ## 中文
 
-MegaDownloader Revival 的官网落地页 —— 已同步 2.6.2 的下载保护、文件占用自动恢复、后台队列加载与俄语界面。纯静态文件，无构建步骤。
+MegaDownloader Revival 的官网落地页 —— 已同步 2.6.5 的 MEGA 多账号登录、云盘浏览、私有文件断点续传与配额跨账号轮换。纯静态文件，无构建步骤。
 
 Cloudflare 部署配置见 `wrangler.jsonc`。`.assetsignore` 指定公开站点文件，开发依赖、测试和本地工作数据不会上传。
 
@@ -127,7 +130,7 @@ python -m http.server 8471
 
 ### 2.6 工作台演示区
 
-`#workbench` 是 2.6 界面的可交互仿真，不是截图。左侧四条导览会把右侧窗口切到不同状态：
+`#workbench` 是 2.6 界面的可交互仿真，不是截图。左侧五条导览会把右侧窗口切到不同状态：
 
 | 导览 | 演示内容 |
 | --- | --- |
@@ -135,18 +138,21 @@ python -m http.server 8471
 | 文件树 · 三态勾选 | 点整行或勾选框切换；目录自动在「全选 / 半选 / 未选」之间重算，底部已选文件数与总大小实时更新 |
 | Ctrl+F 任务搜索 | 真实输入框，按包名 / 文件名 / 路径实时过滤；`Esc` 清空并恢复队列 |
 | 定时下载 | 展示每日时段、跨午夜 / 到点暂停 / 重启沿用开关与「下次启动」提示 |
+| 云盘浏览 | 登录后的云盘目录、面包屑与搜索；点行切换勾选，底部已选数量实时更新，并标出已在队列中的文件 |
 
 演示不下载、不存储、不上传任何内容。文案中英双语，`prefers-reduced-motion` 下退化为静态布局。
 
-### 2.6.2 版本内容与原生截图
+### 2.6.5 版本内容与原生截图
 
-精选内容依据主仓库 [v2.6.2 发布说明](https://github.com/a1175815821/MegaDownloader-Revival/releases/tag/v2.6.2) 及提交 `cf09ad35a848bc8f18c35fbfb7c0877ec60cacc5` 的变更日志（2026-11-05），覆盖删除与续传保护、文件占用自动恢复、后台队列加载、11 种界面语言及升级说明。原有 2.6 交互演示继续展示工作台基础功能。
+精选内容依据主仓库 [v2.6.5 发布说明](https://github.com/a1175815821/MegaDownloader-Revival/releases/tag/v2.6.5)（2026-11-22），覆盖多账号登录与按任务选择下载身份、云盘浏览、私有文件断点续传与整文件 MetaMAC 校验、配额跨账号轮换及八项审查修复，并保留 2.6.4 / 2.6.3 的简要卡片。原有 2.6 交互演示继续展示工作台基础功能，并新增第五项云盘导览。
 
-站内图片原样取自主仓库该提交的 `docs/screenshots/`，导入时已核对 Git blob 哈希。截图使用原生 WinForms 窗口及简体中文示例数据，不涉及真实下载或用户账号。
+站内图片原样取自主仓库该标签的 `docs/screenshots/`。截图使用原生 WinForms 窗口及简体中文示例数据，不涉及真实下载或真实账号。
 
 | 网站 `assets/img/` 文件 | 主仓库来源 |
 | --- | --- |
 | `workbench-dark.png` / `workbench-light.png` | `main-dark.png` / `main-light.png` |
+| `mega-drive.png` | `mega-drive.png` |
+| `mega-account.png` | `mega-account.png` |
 | `preflight.png` | `preflight.png`（仅浅色） |
 | `settings-dark.png` / `settings-light.png` | `settings-dark.png` / `settings-general.png` |
 
@@ -173,7 +179,7 @@ npm test
 | `index.html` | 纯标记（结构 + 文案） |
 | `assets/css/style.css` | 全部样式（设计系统 / 组件 / 工作台演示 / 动效） |
 | `assets/js/main.js` | 全部逻辑（双语 / 主题 / GitHub 同步 / Canvas 特效 / 仿真演示 / 工作台导览 / 截图探测） |
-| `assets/img/` | 已包含 2.6.2 原生截图，来源映射见上表 |
+| `assets/img/` | 已包含 2.6.5 原生截图，来源映射见上表 |
 | `og.png` | 1200×630 分享卡，供 `og:image` / `twitter:image` 引用 |
 | `scripts/generate-og.cjs` | 分享卡的本地 HTML 渲染脚本（不上传） |
 | `_headers` | 安全与缓存响应头（CSP 放行 Google Fonts 与 api.github.com，图片同源） |
@@ -183,10 +189,10 @@ npm test
 
 - 深/浅双主题（跟随系统 + 手动切换）、中英双语（浏览器检测 + 手动切换）、手机章节导航与键盘工作台导览
 - GitHub 同步：Stars / 累计下载每 5 分钟检查，最新稳定版本与包信息缓存 6 小时，失败保留上次成功数据
-- 2.6 工作台交互仿真：两步添加、文件树三态勾选、实时任务搜索、定时下载面板
+- 2.6 工作台交互仿真：两步添加、文件树三态勾选、实时任务搜索、定时下载面板、云盘浏览
 - 性能对照：同一份 679 项任务的隔离阶段基准，交替各 5 轮，队列恢复与界面准备的中位耗时 3.69 秒 → 1.33 秒；页面附主仓库测量报告，完整冷启动及真实下载速度需另行测量
 - 纯 Canvas 特效：粒子网络 + 下载光束流星、3D 倾斜仿真下载窗口（吞吐曲线 / 配额倒计时）、解密式标题动画
-- 2.6.2 精选更新与原生截图图库；完整支持 `prefers-reduced-motion`；移动端常驻下载条；JSON-LD 结构化数据
+- 2.6.5 精选更新与原生截图图库；完整支持 `prefers-reduced-motion`；移动端常驻下载条；JSON-LD 结构化数据
 
 Canvas 与演示离开视野或页面隐藏时暂停刷新；持续绘制最高 30 FPS，光标光晕到位后停止，滚动计算按帧合并。
 
