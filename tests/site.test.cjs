@@ -371,6 +371,32 @@ test('cloud drive demo toggles rows and keeps the selected count in sync', async
   } finally { await context.close(); }
 });
 
+test('cloud subscription demo toggles filters and queues a new file', async () => {
+  const { context, page } = await setup();
+  try {
+    await page.locator('[data-wb-mode="subs"]').click();
+    assert.equal(await page.locator('.wb-view[data-view="subs"]').isVisible(), true);
+    assert.equal(await page.locator('[data-subs-new]').textContent(), '1');
+    const exts = page.locator('.wb-exts [data-ext]');
+    assert.equal(await exts.nth(0).getAttribute('class'), 'on');
+    await exts.nth(0).click();
+    assert.equal(await exts.nth(0).getAttribute('class'), '');
+    await exts.nth(2).click();
+    assert.equal(await exts.nth(2).getAttribute('class'), 'on');
+    await page.locator('#wbSubMode i').nth(1).click();
+    assert.equal(await page.locator('#wbSubMode i').nth(1).getAttribute('class'), 'on');
+    assert.equal(await page.locator('#wbSubsCheck').isEnabled(), true);
+    await page.locator('#wbSubsCheck').click();
+    await page.waitForFunction(() => document.querySelectorAll('.wb-subitem').length === 4);
+    assert.equal(await page.locator('.wb-subitem.fresh .dn').textContent(), '2026-11-assets.7z');
+    assert.equal(await page.locator('[data-subs-new]').textContent(), '2');
+    assert.match(await page.locator('#wbToast').textContent(), /1 个文件/);
+    await page.locator('#langBtn').click();
+    assert.equal(await page.locator('[data-i18n="wb.subsCheck"]').textContent(), 'Check now');
+    assert.equal(await page.locator('[data-i18n="wb.subsOn"]').textContent(), 'Subscribed');
+  } finally { await context.close(); }
+});
+
 test('file tree supports keyboard selection, mixed state and full-path filtering', async () => {
   const { context, page } = await setup();
   try {
@@ -510,12 +536,12 @@ test('workbench tabs support arrow keys, Home and End with one tab stop', async 
     assert.equal(await page.locator('.wb-tab[tabindex="0"]').count(), 1);
     assert.equal(await page.locator('#wbDemo').getAttribute('aria-labelledby'), 'wb-tab-tree');
     await page.keyboard.press('End');
-    assert.equal(await page.locator('#wb-tab-drive').getAttribute('aria-selected'), 'true');
-    assert.equal(await page.locator('.wb-view[data-view="drive"]').isVisible(), true);
+    assert.equal(await page.locator('#wb-tab-subs').getAttribute('aria-selected'), 'true');
+    assert.equal(await page.locator('.wb-view[data-view="subs"]').isVisible(), true);
     await page.keyboard.press('Home');
     assert.equal(await page.locator('#wb-tab-flow').getAttribute('aria-selected'), 'true');
     await page.keyboard.press('ArrowLeft');
-    assert.equal(await page.locator('#wb-tab-drive').getAttribute('aria-selected'), 'true');
+    assert.equal(await page.locator('#wb-tab-subs').getAttribute('aria-selected'), 'true');
   } finally { await context.close(); }
 });
 
