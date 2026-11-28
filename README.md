@@ -93,8 +93,7 @@ To use an installed Chrome instead, set `PLAYWRIGHT_CHANNEL=chrome` before runni
 - Dark/light themes (system-following + manual), zh/en bilingual (browser detection + toggle), mobile section navigation and keyboard-operable workbench tabs
 - Live GitHub sync: stars / total downloads (5-minute checks), latest stable version / package metadata (6-hour cache), last-successful-data fallback
 - Interactive 2.6 workbench recreation: two-step add, tri-state file tree, live task search, schedule panel, cloud-drive browsing, cloud subscriptions and public-share subscriptions
-- Scoped performance comparison: median queue recovery and UI preparation 3.69 s → 1.33 s, using the same isolated 679-task queue and five alternating runs per build. This is not full process cold start or network throughput; the page links to the upstream measurement report.
-- 2.6.7 performance figures: completion verification 3.64 s → 0.20 s for 512 MiB and about 139 → 553 MB/s batch AES decryption, taken from the release notes.
+- 2.6.7 performance figures: completion verification 3.64 s → 0.20 s for 512 MiB and about 139 → 553 MB/s batch AES decryption, taken from the release notes; the page links to the release for measurement context.
 - Pure-canvas FX: particle network with download beams, live demo download window (3D tilt, throughput graph, quota countdown), decrypt-style headline
 - 2.6.7 release highlights and native screenshot gallery, `prefers-reduced-motion` fully respected, mobile sticky download bar, JSON-LD structured data
 
@@ -195,8 +194,7 @@ npm test
 - 深/浅双主题（跟随系统 + 手动切换）、中英双语（浏览器检测 + 手动切换）、手机章节导航与键盘工作台导览
 - GitHub 同步：Stars / 累计下载每 5 分钟检查，最新稳定版本与包信息缓存 6 小时，失败保留上次成功数据
 - 2.6 工作台交互仿真：两步添加、文件树三态勾选、实时任务搜索、定时下载面板、云盘浏览、云盘订阅、公开分享订阅
-- 性能对照：同一份 679 项任务的隔离阶段基准，交替各 5 轮，队列恢复与界面准备的中位耗时 3.69 秒 → 1.33 秒；页面附主仓库测量报告，完整冷启动及真实下载速度需另行测量
-- 2.6.7 性能数据：512 MiB 完成校验 3.64 秒 → 0.20 秒，批量 AES 解密约 139 → 553 MB/s，均取自发布说明
+- 2.6.7 性能数据：512 MiB 完成校验 3.64 秒 → 0.20 秒，批量 AES 解密约 139 → 553 MB/s，均取自发布说明，页面附发布链接说明测量范围
 - 纯 Canvas 特效：粒子网络 + 下载光束流星、3D 倾斜仿真下载窗口（吞吐曲线 / 配额倒计时）、解密式标题动画
 - 2.6.7 精选更新与原生截图图库；完整支持 `prefers-reduced-motion`；移动端常驻下载条；JSON-LD 结构化数据
 

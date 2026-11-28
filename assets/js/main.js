@@ -58,10 +58,9 @@ if(mqLight.addEventListener){
 var I18N={
 en:{
  'nav.skip':"Skip to main content",
- 'stats.note':"*Isolated stage benchmark with 679 tasks · <a href=\"#performance\">See measurement details →</a>",
+ 'stats.note':"*512 MiB completion check · 3.64 s → 0.20 s · <a href=\"#performance\">See measurement details →</a>",
  'boot.after':"After",
  'boot.before':"Before",
- 'boot.source':"Measurement scope & full results",
  'cl.previous':"previous update",
  'cl.h267':"Public share subscriptions, plus a faster download and verification path.",
  'cl.k1':"Public share subscriptions: in the add-links preview, select a folder and choose “Subscribe to this folder…”. Backfill existing files or follow only future additions and updates; the dialog shows matched, queued and delivered counts before saving, and the cloud subfolder structure is kept.",
@@ -103,7 +102,7 @@ en:{
  'hero.sub':"A folder inside a public share can become a <b>subscription</b>: backfill what is already there, or follow only future additions and updates — each subscription picks anonymous or one account. Downloads and completion checks are faster too, so a finished large file no longer makes you wait.",
  'hero.cta1':'Free download','hero.cta2':'GitHub Star',
  'hero.note':'✓ Free &amp; open source&nbsp;&nbsp;✓ No admin rights&nbsp;&nbsp;✓ <em>No ads, no bundleware, no tracking</em>',
- 'stats.stars':'GitHub Stars','stats.dls':'Total downloads','stats.recovery':"less queue preparation time*",'stats.fixes':'fixes & hardening','stats.langs':'UI languages',
+ 'stats.stars':'GitHub Stars','stats.dls':'Total downloads','stats.verify':"less check time*",'stats.fixes':'fixes & hardening','stats.langs':'UI languages',
  'mobile.note':'Win 7 SP1+ · portable · MIT',
  'mock.theme':'dark theme','mock.speed':'total throughput',
  'mock.tab1':'All','mock.tab2':'Active','mock.tab3':'Done','mock.tab4':'Failed','mock.running':'running',
@@ -166,9 +165,10 @@ en:{
  'wb.shot1':'Workbench · download identity','wb.shot2':'File pre-flight · folder selection','wb.shot3':'Settings · automatic language',
  'wb.shot4':'Cloud drive · batch selection','wb.shot5':'Download identity in the queue',
  'wb.shotsNote':"2.6.6 native windows, unchanged in 2.6.7 · demonstration data in Simplified Chinese · click an image for full size; the interactive demo is above.",
- 'boot.k':"Queue recovery & UI preparation",'boot.h':"The same 679-task queue.<br><span class=\"grad-text\">3.69 s → 1.33 s.</span>",
- 'boot.p':"In an isolated benchmark, alternating five runs per build, median queue recovery and UI preparation took about 64% less time. The window appears before background restoration. Full process cold start and real download throughput require separate measurement. Results vary by device.",
- 'boot.c1':"679 tasks",'boot.c2':"5 alternating runs · median",'boot.c3':"isolated stage benchmark",'boot.faster':"less time",
+ 'boot.k':"Completion checks & download decryption",'boot.h':"The same 512 MiB file.<br><span class=\"grad-text\">3.64 s → 0.20 s to verify.</span>",
+ 'boot.p':"Completion checks now use whole-chunk CBC with sequential reads and parallel compute; the download hot path uses pooled buffers and system AES batch decryption, measured at about 139 → 553 MB/s. A 16 MiB check drops from 131 ms to 32 ms. Timings vary by device and disk.",
+ 'boot.c1':"512 MiB completion check",'boot.c2':"decrypt 139 → 553 MB/s",'boot.c3':"16 MiB · 131 → 32 ms",'boot.faster':"less time",
+ 'boot.source':"See the measurements in the 2.6.7 release notes",
  'vs.rb':"Startup experience",'vs.nob':"✕ synchronous work blocks the window",'vs.yb':"window first, queue restoration in the background",
  'd.1h':'Adding links','d.1o':'Input → preview dialog → confirm dialog; going back loses your ticks','d.1n':'Two steps in one window; back keeps everything, unchanged links reuse the preview',
  'd.2h':'Importing 500 files','d.2o':'A control per row, every tick scans the whole table, the UI goes white','d.2n':'Virtual list + incremental counts + background build, cancellable halfway',
@@ -409,7 +409,7 @@ var counted=false;
 function showCounts(){
   if(counted)return;counted=true;
   ['stars','dls'].forEach(function(k){if(validCount(LIVE[k]))countUp($('[data-count="'+k+'"]'),LIVE[k])});
-  countUp($('[data-count="recovery"]'),64);
+  countUp($('[data-count="verify"]'),95);
   countUp($('[data-count="fixes"]'),200);
   countUp($('[data-count="langs"]'),11);
 }

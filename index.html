@@ -124,12 +124,12 @@
       <div class="stats" data-reveal style="--d:.38s">
         <div class="stat"><b data-count="stars" data-suffix="">--</b><span data-i18n="stats.stars">GitHub Stars</span></div>
         <div class="stat"><b data-count="dls">--</b><span data-i18n="stats.dls">累计下载</span></div>
-        <a class="stat recovery-stat" href="#performance"><b data-count="recovery" data-suffix="%">64%</b><span data-i18n="stats.recovery">队列准备耗时减少*</span></a>
-        <div class="stat"><b data-count="fixes" data-suffix="+">200</b><span data-i18n="stats.fixes">项修复加固</span></div>
+        <a class="stat verify-stat" href="#performance"><b data-count="verify" data-suffix="%">95%</b><span data-i18n="stats.verify">校验耗时减少*</span></a>
+        <div class="stat"><b data-count="fixes" data-suffix="+">200</b><span data-i18n="stats.fixes">项修复与加固</span></div>
         <div class="stat"><b data-count="langs" data-suffix="">11</b><span data-i18n="stats.langs">界面语言</span></div>
       </div>
       <div class="stats-foot">
-        <p class="stats-note" data-i18n-html="stats.note">*679 项任务的隔离阶段基准 · <a href="#performance">查看测量说明 →</a></p>
+        <p class="stats-note" data-i18n-html="stats.note">*512 MiB 文件完成校验 · 3.64 s → 0.20 s · <a href="#performance">查看测量说明 →</a></p>
         <p class="stats-status" id="syncStatus" role="status" aria-live="polite">正在获取 GitHub 数据…</p>
       </div>
     </div>
@@ -668,27 +668,27 @@
       </figure>
     </div>
 
-    <!-- 2.6.2 队列恢复与界面准备基准（数据仍适用） -->
+    <!-- 2.6.7 完成校验与下载解密基准 -->
     <div class="boot" id="performance" data-reveal>
       <div class="boot-copy">
-        <span class="boot-k"><i></i>BENCHMARK · <span data-i18n="boot.k">队列恢复与界面准备</span></span>
-        <h3 data-i18n-html="boot.h">同一份 679 项任务，<br><span class="grad-text">3.69 秒 → 1.33 秒</span>。</h3>
-        <p data-i18n="boot.p">隔离基准中，优化前后交替各测 5 轮，队列恢复与界面准备的中位耗时减少约 64%。程序先显示窗口，再后台恢复队列；完整冷启动与真实下载速度需另行测量，实际体验因设备而异。</p>
-        <a class="boot-source" href="https://github.com/a1175815821/MegaDownloader-Revival/blob/v2.6.7/docs/audits/PERFORMANCE_ANALYSIS_2026-11-05.zh-CN.md" target="_blank" rel="noopener"><span data-i18n="boot.source">查看测量范围与完整结果</span> ↗</a>
-         <div class="boot-chips"><span data-i18n="boot.c1">679 项任务</span><span data-i18n="boot.c2">交替各 5 轮 · 中位数</span><span data-i18n="boot.c3">隔离阶段基准</span></div>
+        <span class="boot-k"><i></i>BENCHMARK · <span data-i18n="boot.k">完成校验与下载解密</span></span>
+        <h3 data-i18n-html="boot.h">同一份 512 MiB 文件，<br><span class="grad-text">校验 3.64 秒 → 0.20 秒</span>。</h3>
+        <p data-i18n="boot.p">完成校验改为整 chunk CBC，顺序读、并行算；下载热路径同时使用缓冲池与系统 AES 批量解密，微基准解密吞吐约 139 → 553 MB/s。16 MiB 校验从 131 ms 降到 32 ms；实际耗时因设备与磁盘而异。</p>
+        <a class="boot-source" href="https://github.com/a1175815821/MegaDownloader-Revival/releases/tag/v2.6.7" target="_blank" rel="noopener"><span data-i18n="boot.source">查看 2.6.7 发布说明中的测量结果</span> ↗</a>
+         <div class="boot-chips"><span data-i18n="boot.c1">512 MiB 完成校验</span><span data-i18n="boot.c2">解密 139 → 553 MB/s</span><span data-i18n="boot.c3">16 MiB · 131 → 32 ms</span></div>
       </div>
       <div class="boot-vis" aria-hidden="true">
         <div class="bb">
           <span class="lb" data-i18n="boot.after">优化后</span>
-          <div class="track"><i style="width:36%"></i></div>
-          <b>1.33 s</b>
+          <div class="track"><i style="width:5.5%"></i></div>
+          <b>0.20 s</b>
         </div>
         <div class="bb old">
           <span class="lb" data-i18n="boot.before">优化前</span>
           <div class="track"><i style="width:100%"></i></div>
-          <b>3.69 s</b>
+          <b>3.64 s</b>
         </div>
-        <div class="boot-mult"><b>64<i>%</i></b><span data-i18n="boot.faster">耗时降幅</span></div>
+        <div class="boot-mult"><b>95<i>%</i></b><span data-i18n="boot.faster">耗时降幅</span></div>
       </div>
     </div>
 
