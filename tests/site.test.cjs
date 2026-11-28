@@ -397,6 +397,28 @@ test('cloud subscription demo toggles filters and queues a new file', async () =
   } finally { await context.close(); }
 });
 
+test('public share subscription demo switches scope and identity, then subscribes', async () => {
+  const { context, page } = await setup();
+  try {
+    await page.locator('[data-wb-mode="pub"]').click();
+    assert.equal(await page.locator('.wb-view[data-view="pub"]').isVisible(), true);
+    assert.equal(await page.locator('[data-pub-add]').textContent(), '0');
+    await page.locator('#wbPubScope i').nth(1).click();
+    assert.equal(await page.locator('[data-pub-add]').textContent(), '39');
+    await page.locator('#wbPubId i').nth(1).click();
+    assert.equal(await page.locator('#wbPubId i').nth(1).getAttribute('class'), 'on');
+    assert.equal(await page.locator('#wbPubId i').nth(0).getAttribute('class'), '');
+    await page.locator('#wbPubBtn').click();
+    assert.match(await page.locator('#wbPubBtn').getAttribute('class'), /is-done/);
+    assert.match(await page.locator('#wbToast').textContent(), /39 个文件加入队列/);
+    assert.equal(await page.locator('#wbPubBtn .pub-done').textContent(), '已订阅 · 每日 02:00');
+    await page.locator('#langBtn').click();
+    assert.equal(await page.locator('#wbPubBtn .pub-done').textContent(), 'Subscribed · daily 02:00');
+    assert.equal(await page.locator('#wbPubScope i').nth(1).textContent(), 'Backfill existing');
+    assert.equal(await page.locator('[data-i18n="wb.pubShare"]').textContent(), 'Public share');
+  } finally { await context.close(); }
+});
+
 test('file tree supports keyboard selection, mixed state and full-path filtering', async () => {
   const { context, page } = await setup();
   try {
@@ -536,12 +558,12 @@ test('workbench tabs support arrow keys, Home and End with one tab stop', async 
     assert.equal(await page.locator('.wb-tab[tabindex="0"]').count(), 1);
     assert.equal(await page.locator('#wbDemo').getAttribute('aria-labelledby'), 'wb-tab-tree');
     await page.keyboard.press('End');
-    assert.equal(await page.locator('#wb-tab-subs').getAttribute('aria-selected'), 'true');
-    assert.equal(await page.locator('.wb-view[data-view="subs"]').isVisible(), true);
+    assert.equal(await page.locator('#wb-tab-pub').getAttribute('aria-selected'), 'true');
+    assert.equal(await page.locator('.wb-view[data-view="pub"]').isVisible(), true);
     await page.keyboard.press('Home');
     assert.equal(await page.locator('#wb-tab-flow').getAttribute('aria-selected'), 'true');
     await page.keyboard.press('ArrowLeft');
-    assert.equal(await page.locator('#wb-tab-subs').getAttribute('aria-selected'), 'true');
+    assert.equal(await page.locator('#wb-tab-pub').getAttribute('aria-selected'), 'true');
   } finally { await context.close(); }
 });
 

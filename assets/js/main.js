@@ -63,23 +63,26 @@ en:{
  'boot.before':"Before",
  'boot.source':"Measurement scope & full results",
  'cl.previous':"previous update",
+ 'cl.h267':"Public share subscriptions, plus a faster download and verification path.",
+ 'cl.k1':"Public share subscriptions: in the add-links preview, select a folder and choose “Subscribe to this folder…”. Backfill existing files or follow only future additions and updates; the dialog shows matched, queued and delivered counts before saving, and the cloud subfolder structure is kept.",
+ 'cl.k2':"Each public subscription downloads anonymously or with one MEGA account. The share is always checked through its public link, so signing out of an account never hides updates; a task waiting for that account says “Waiting for MEGA sign-in”, and changing the identity only affects files queued afterwards.",
+ 'cl.k3':"The Subscriptions window gains a “Public shares” source that works without an account, and Settings gains a Subscriptions page to pause all scheduled checks and set defaults for new subscriptions.",
+ 'cl.k4':"Performance: pooled buffers and system AES batch decryption on the download path (139 → 553 MB/s), whole-chunk CBC + parallel verification (512 MiB: 3.64 s → 0.20 s), a lighter queue tick and no forced GC.",
+ 'cl.k5':"Fixes: finished tasks now end at 100%, the delete/start race is closed, a repeated failure refreshes its error text and AES setup failures release their handles. Release passes 63 cases and 1,434 assertions.",
+ 'cl.release267':"Read the full 2.6.7 release notes",
  'cl.h266':"Cloud folder subscriptions, and a queue that explains every wait.",
  'cl.j1':"Favorite drive folders become subscriptions: pick a daily check time and file extensions, and new or changed files queue automatically or land in a pending list. The Subscriptions window groups them per account and keeps the cloud subfolder structure.",
  'cl.j2':"Queue details separate manual pause, schedule, anonymous quota, account quota and an expired account, with the known retry time; a failed package jumps straight to its first failed file.",
- 'cl.j3':"Security: importing a streaming library no longer resolves DTDs or external entities, and library names, posters and IDs render as data — closing local-file reads, SSRF and stored XSS.",
- 'cl.j4':"Interface: quota and failure banners sit above the workbench title again; dismissing the failure banner hides only that batch; saving settings no longer resets the log level; manual update results survive.",
- 'cl.j5':"Background and language: the queue renders from a short snapshot, remote add failures answer the browser, container imports stop dropping links; 1,430 strings completed nine language packs, all eleven now share 684 keys. Release passed 1380 assertions.",
+ 'cl.j3':"Security and language: importing a streaming library no longer resolves DTDs or external entities, library pages render as data; 1,430 strings completed nine language packs, all eleven now share 684 keys.",
  'cl.release266':"Read the full 2.6.6 release notes",
  'cl.h265':"MEGA accounts, the cloud drive and resumable private downloads.",
  'cl.g1':"Sign in with several accounts: choose the download identity per task when adding links, switch it later from the queue, and keep sessions on this device with Windows DPAPI.",
  'cl.g2':"Browse your drive or folders shared with you with search, filters and Shift range-select; the queue preview lists local subfolders and files already queued.",
  'cl.g3':"Private files keep a task-owned checkpoint across pause, reset and restart, request only the missing range, and verify the whole file's MetaMAC before delivery.",
  'cl.release265':"Read the full 2.6.5 release notes",
- 'cl.h264':"No more sidebar flicker; a faster, sharper regression suite.",
  'cl.h1':"The sidebar no longer relayouts every tick during a quota outage — only when the banner flips state.",
  'cl.h2':"The regression runner is now 53 named cases with per-case timing and no aborts on the first failure, ending in a summary of assertions and the slowest case.",
  'cl.h3':"On-demand screenshots, cached builds and real port probing avoid environment failures from reserved ranges; docs moved into audits / guides.",
- 'cl.release264':"Read the full 2.6.4 release notes",
  'cl.i1':"A persistent failure banner counts failures and retries only non-permanent ones, so permanent errors never burn quota.",
  'cl.i2':"Update checks support manual-only and a custom interval; 511 Simplified Chinese strings were rewritten and upgrade automatically on existing installs.",
  'cl.i3':"Dark and light themes reach WCAG 4.5:1; four dialogs no longer overlap their buttons, and the details panel is compact.",
@@ -89,20 +92,22 @@ en:{
  'faq.a9':"Wait for the lock to be released; the app retries automatically. Settings, queues and the media library remain protected until recovery completes, and saving and scheduling wait for readiness. If you edited Settings, keep your inputs and save again after recovery as prompted.",
  'faq.q10':"Will a private download start over after pause or restart?",
  'faq.a10':"No. A private task keeps its own <b>.mega.part</b> checkpoint across pause, reset and restart, requesting only the missing range. The whole file's MetaMAC is verified before delivery, and name clashes get a safe suffix.",
- 'faq.q11':"When does a cloud subscription check?",
- 'faq.a11':"At the daily time you pick, while the app is running and the account is online; nothing is checked while the app is closed. New and changed files can queue automatically or wait for confirmation, and queued transfers still follow your scheduled download window.",
+ 'faq.q11':"When do subscriptions check?",
+ 'faq.a11':"At the daily time you pick while the app is running; cloud subscriptions also need their account online, while public share subscriptions use the public link and need no sign-in. Nothing is checked while the app is closed. New and changed files can queue automatically or wait for confirmation; Settings → Subscriptions can pause all scheduled checks and runs one catch-up check after resuming.",
+ 'faq.q12':"How is a public share subscription different from a cloud one?",
+ 'faq.a12':"A public share subscription checks its folder through the public link and <b>needs no sign-in</b>; a cloud subscription is tied to an account, checks folders in your drive and needs that account online. Both live in the Subscriptions window; a public subscription can download anonymously or with one account, and unsubscribing never deletes queued tasks or local files.",
  'nav.story':'The Revival','nav.workbench':'Workbench','nav.features':'Capabilities','nav.vs':'vs v1.8','nav.download':'Download','nav.changelog':'Changelog','nav.faq':'FAQ','nav.star':'Star',
  'hero.badge':'Stable releases on GitHub · actively maintained',
- 'hero.flag':"2.6.6 · cloud subscriptions",
- 'hero.h1a':'The classic MEGA downloader','hero.h1b':"2.6.6. Your cloud, on schedule.",
- 'hero.sub':"Turn a favorite cloud folder into a <b>subscription</b>: it checks daily for new and changed files, then queues them automatically or after confirmation. Queue details say what each task is waiting for — still one <b>single portable exe</b>.",
+ 'hero.flag':"2.6.7 · public share subscriptions",
+ 'hero.h1a':'The classic MEGA downloader','hero.h1b':"2.6.7. Public folders, subscribed.",
+ 'hero.sub':"A folder inside a public share can become a <b>subscription</b>: backfill what is already there, or follow only future additions and updates — each subscription picks anonymous or one account. Downloads and completion checks are faster too, so a finished large file no longer makes you wait.",
  'hero.cta1':'Free download','hero.cta2':'GitHub Star',
  'hero.note':'✓ Free &amp; open source&nbsp;&nbsp;✓ No admin rights&nbsp;&nbsp;✓ <em>No ads, no bundleware, no tracking</em>',
  'stats.stars':'GitHub Stars','stats.dls':'Total downloads','stats.recovery':"less queue preparation time*",'stats.fixes':'fixes & hardening','stats.langs':'UI languages',
  'mobile.note':'Win 7 SP1+ · portable · MIT',
  'mock.theme':'dark theme','mock.speed':'total throughput',
  'mock.tab1':'All','mock.tab2':'Active','mock.tab3':'Done','mock.tab4':'Failed','mock.running':'running',
- 'mock.acct':'Sample account','mock.drive':'My drive','mock.id1':'Work','mock.id2':'Anonymous','mock.subs':'subs',
+ 'mock.acct':'Sample account','mock.drive':'My drive','mock.id1':'Work','mock.id2':'Anonymous','mock.subs':'public',
  'quota.wait':'quota recovery in','quota.done':'recovered · resuming','quota.rotate':'rotate',
  'story.kicker':'The Revival','story.title':'It froze in 2018.<br>We brought it <span class="grad-text">back</span>.',
  'story.desc':'Not a clone, not a wrapper — the original v1.8 was decompiled to recover its source, then welded back to today\u2019s MEGA through hundreds of hours of fixes.',
@@ -111,26 +116,32 @@ en:{
  'story.t3h':'The outage','story.t3p':'MEGA changed its link formats (<b>mega.nz/file, /folder</b>). The old build couldn\u2019t recognize new links and its core features died. Users went hunting for alternatives.',
  'story.t4h':'The revival','story.t4p':'v1.8 was decompiled, then fixed and refactored continuously: <b>200+ fixes and hardening</b>, semantic-versioned releases, every Issue answered.',
  'story.t5h':'The rebuild','story.t5p':'The interface was torn down and rebuilt: <b>a new workbench, two-step batch add, file-tree selection, task search, scheduled downloads</b>. Same engine, new shell — the biggest update since the revival.',
- 'story.t6h':'The cloud link','story.t6p':'MEGA accounts and the cloud drive arrive: <b>multi-account sign-in, a download identity per task, shared-folder browsing</b>. Favorite folders become subscriptions that fetch new and changed files daily.',
- 'wb.kicker':"Workbench · 2.6.6",
- 'wb.title':"A familiar workbench.<br><span class=\"grad-text\">Your cloud keeps itself current.</span>",
- 'wb.desc':"2.6 rebuilt the workbench, 2.6.5 added accounts and the cloud drive, and 2.6.6 lets favorite folders refresh on a schedule. Subscribe, see why a task waits, jump to the first failure — all in one window.",
- 'update.subsTag':"Subscriptions",'update.subsTitle':"Turn a favorite folder into a subscription",
- 'update.subsDesc':"Pick a daily check time and file extensions; new and changed files queue automatically or land in a pending list. The cloud subfolder structure is kept, and delivered files are never fetched twice.",
- 'update.waitTag':"Wait reasons",'update.waitTitle':"The queue says what it is waiting for",
- 'update.waitDesc':"Manual pause, schedule, anonymous or account quota, and an expired account are labelled separately with the known retry time; a package jumps straight to its first failed file.",
- 'update.secTag':"Security & languages",'update.secTitle':"Hardened library pages, 11 languages complete",
- 'update.secDesc':"Streaming-library imports no longer resolve external entities, and library pages render as text. Nine packs gained 1,430 strings, so all eleven now share one set of keys.",
+ 'story.t6h':'The cloud and subscriptions','story.t6p':'MEGA accounts and the cloud drive arrive: <b>multi-account sign-in, a download identity per task, shared-folder browsing</b>. Favorite folders and public shares become subscriptions, each with a pinned download identity.',
+ 'wb.kicker':"Workbench · 2.6.7",
+ 'wb.title':"A familiar workbench.<br><span class=\"grad-text\">Public folders can subscribe too.</span>",
+ 'wb.desc':"2.6 rebuilt the workbench, 2.6.5 added accounts and the cloud drive, 2.6.6 put favorite folders on a schedule, and 2.6.7 brings public shares in — each subscription with its own download identity.",
+ 'update.pubTag':"Public subscriptions",'update.pubTitle':"A public folder can subscribe too",
+ 'update.pubDesc':"In the file preview, select a folder in a public share and choose “Subscribe to this folder…”. Backfill existing files or follow only new ones, with matched, queued and delivered counts shown before saving.",
+ 'update.idTag':"One identity per subscription",'update.idTitle':"Anonymous or an account — your call",
+ 'update.idDesc':"Pin each public subscription to anonymous or one MEGA account. The share is always checked through its public link, so signing out never hides updates, and a waiting task says so.",
+ 'update.perfTag':"Downloads & verification",'update.perfTitle':"No more waiting after the finish line",
+ 'update.perfDesc':"Pooled buffers and system AES batch decryption, plus whole-chunk CBC and parallel verification: a 512 MiB file now verifies in about 0.20 s instead of 3.64 s.",
  'wb.t1t':'One window, two steps','wb.t1d':'Paste links → pick files. No more input → preview → confirm dialogs stacked on each other.',
  'wb.t2t':'File tree · tri-state','wb.t2d':'Expand the shared-folder hierarchy, tick whole folders, half-selected states, invert a filter. Duplicates and dead links are skipped.',
  'wb.t3t':'Ctrl+F task search','wb.t3d':'Package names, filenames and relative paths at once; searched in the background, Esc clears it.',
  'wb.t4t':'Scheduled downloads','wb.t4d':'A daily window or a one-off appointment: crosses midnight, pauses at the end, survives restarts.',
  'wb.t5t':'Cloud drive browse','wb.t5d':'Sign in, browse your drive and shared folders, queue files — private tasks stay bound to their account.',
  'wb.t6t':'Cloud subscriptions','wb.t6d':'Mark a favorite folder as a subscription: daily check time and extensions, new files queued or confirmed first.',
+ 'wb.t7t':'Public share subscriptions','wb.t7d':'Select a public folder in the preview and subscribe: backfill or follow new files, with anonymous or an account.',
  'wb.subsOn':'Subscribed','wb.subsNext':'next check','wb.subsDaily':'Daily check','wb.subsExts':'File types','wb.subsNew':'New files',
  'wb.subsAuto':'Queue automatically','wb.subsAsk':'Confirm first','wb.subsLast':'Last check today 02:00','wb.subsCheck':'Check now',
  'wb.tagNew':'new','wb.tagUpd':'updated','wb.tagDone':'delivered','wb.subsQueued':'queued','wb.subsPending':'pending','wb.subsDone':'delivered',
  'wb.subsNote':'Checks run at the daily time while the app and the account are online; queued transfers still follow your scheduled window.',
+ 'wb.pubShare':'Public share','wb.pubNoLogin':'No sign-in','wb.pubNext':'next check','wb.pubFiles':'files','wb.pubMatched':'42 matched',
+ 'wb.pubScope':'What to take','wb.pubFollow':'Follow new only','wb.pubBackfill':'Backfill existing',
+ 'wb.pubIdentity':'Download identity','wb.pubAcct':'Work account','wb.pubMatch':'matched','wb.pubAdd':'added now',
+ 'wb.pubNote':'This batch still downloads as usual; after subscribing, new and changed files arrive by version with the cloud folder structure.',
+ 'wb.pubBtn':'Subscribe to this folder…','wb.pubDone':'Subscribed · daily 02:00',
  'wb.waitQuota':'quota','wb.dWait':'Retry',
  'wb.dAcct':'Sample account','wb.dRole':'My drive','wb.dRoot':'My drive','wb.dWork':'Work',
  'wb.dScope1':'This folder','wb.dScope2':'All files','wb.dType1':'All types','wb.dSearchPh':'Search your drive',
@@ -154,7 +165,7 @@ en:{
  'wb.schNote':'The app must stay running; a quota wait is never bypassed by the schedule, and manually paused tasks are never resumed behind your back.',
  'wb.shot1':'Workbench · download identity','wb.shot2':'File pre-flight · folder selection','wb.shot3':'Settings · automatic language',
  'wb.shot4':'Cloud drive · batch selection','wb.shot5':'Download identity in the queue',
- 'wb.shotsNote':"2.6.6 native windows · demonstration data in Simplified Chinese · click an image for full size; the interactive demo is above.",
+ 'wb.shotsNote':"2.6.6 native windows, unchanged in 2.6.7 · demonstration data in Simplified Chinese · click an image for full size; the interactive demo is above.",
  'boot.k':"Queue recovery & UI preparation",'boot.h':"The same 679-task queue.<br><span class=\"grad-text\">3.69 s → 1.33 s.</span>",
  'boot.p':"In an isolated benchmark, alternating five runs per build, median queue recovery and UI preparation took about 64% less time. The window appears before background restoration. Full process cold start and real download throughput require separate measurement. Results vary by device.",
  'boot.c1':"679 tasks",'boot.c2':"5 alternating runs · median",'boot.c3':"isolated stage benchmark",'boot.faster':"less time",
@@ -162,15 +173,16 @@ en:{
  'd.1h':'Adding links','d.1o':'Input → preview dialog → confirm dialog; going back loses your ticks','d.1n':'Two steps in one window; back keeps everything, unchanged links reuse the preview',
  'd.2h':'Importing 500 files','d.2o':'A control per row, every tick scans the whole table, the UI goes white','d.2n':'Virtual list + incremental counts + background build, cancellable halfway',
  'd.3h':'Everyday use','d.3o':'Find a task by eyeballing the list; night downloads mean staying up','d.3n':'Ctrl+F jumps straight there; the schedule starts itself',
- 'feat.kicker':'Capability Matrix','feat.title':'Not just a downloader.<br>A whole <span class="grad-text">download experience</span>.',
+ 'feat.kicker':'Capability Matrix','feat.title':'Not just a downloader.<br>A whole <span class="grad-text">download and subscription</span> toolkit.',
  'feat.f1h':'Multi-threaded speed','feat.f1p':'Multiple concurrent connections per file with smart chunk scheduling — until your bandwidth is maxed out.',
  'feat.f2h':'Quota breaker + breakthrough','feat.f2p':'MEGA quota exhausted? Auto-pause with a countdown, then resume seamlessly. Can\u2019t wait? Enable “breakthrough mode” to hard-retry.',
  'feat.f2chip':'509 / -17 handled automatically',
- 'feat.f3h':'Two-step batch add','feat.f3p':'Paste a batch of links, parse, then tick what you want — one window. Cancel adds nothing; back keeps your selection.',
- 'feat.f3a':'Paste links','feat.f3b':'Pick files','feat.f3c':'Queue',
- 'feat.f4h':'File tree · tri-state','feat.f4p':'Expand by folder, tick a whole directory, half-selected states, invert a filter — 500 files stay smooth.',
- 'feat.f4skip':'skipped',
- 'feat.f5h':'Ctrl+F task search','feat.f5p':'Package name, filename and relative path all match; debounced background search, Esc clears it.','feat.f5a':'hits',
+ 'feat.f12h':'Public share subscriptions','feat.f12p':'Subscribe to a folder inside a public share: backfill what is already there, or follow only future additions and updates — anonymously or with one account.',
+ 'feat.f12pub':'public','feat.f12follow':'follow new','feat.f12backfill':'backfill','feat.f12anon':'anonymous','feat.f12acct':'work',
+ 'feat.f13h':'Faster completion checks','feat.f13p':'Pooled buffers and system AES batch decryption, plus whole-chunk CBC and parallel verification: a 512 MiB file drops from 3.64 s to about 0.20 s.',
+ 'feat.f13before':'before','feat.f13after':'now','feat.f13cap':'512 MiB completion check',
+ 'feat.f3h':'Batch add & find','feat.f3p':'Paste a batch, parse then tick; tri-state folder selection, and Ctrl+F jumps to a package name, filename or path.',
+ 'feat.f3a':'Paste links','feat.f3b':'Pick files','feat.f3c':'Queue','feat.f5a':'hits',
  'feat.f6h':'Scheduled downloads','feat.f6p':'A daily window or a one-off appointment: crosses midnight, pauses at the end, survives restarts. Quota waits are not bypassed.',
  'feat.f7h':'Stream while downloading','feat.f7p':'Integrated VLC playback — start watching before the download finishes.',
  'feat.f8h':'Web remote control','feat.f8p':'Built-in HTTP server: push tasks and watch progress from your phone, with LAN access support.',
@@ -179,7 +191,7 @@ en:{
  'feat.f9a':'resumable state persisted',
  'feat.f10h':'Dark / light themes','feat.f10p':'Follows the system in real time, or set manually. <b>Try the 🌙 toggle in the top-right</b> — the app does exactly this.',
  'feat.f11h':'…and a whole toolbox','feat.f11p':'Steganography, ELC containers, auto-decompression — each one polished until it just works.',
- 'feat.f11a':'🖼️ image/video steganography','feat.f11b':'🔐 ELC containers','feat.f11c':'🗜️ RAR/7Z/ZIP auto-extract','feat.f11d':"🌐 11 UI languages",'feat.f11e':'☁️ cloud folder subscriptions',
+ 'feat.f11a':'🖼️ image/video steganography','feat.f11b':'🔐 ELC containers','feat.f11c':'🗜️ RAR/7Z/ZIP auto-extract','feat.f11d':"🌐 11 UI languages",'feat.f11e':'☁️ cloud & public share subscriptions',
  'vs.kicker':'2018 → 2026','vs.title':'Compared to the old days,<br><span class="grad-text">it\u2019s stronger.</span>',
  'vs.old':'Original v1.8 (abandoned 2018)',
  'vs.r1':'New mega.nz/file · /folder links','vs.no1':'✕ not recognized','vs.y1':'fully supported',
@@ -189,7 +201,7 @@ en:{
  'vs.r5':'Large batch import','vs.no5':'✕ confirm each item, UI goes white','vs.y5':'virtual list + background build, cancellable',
  'vs.r6':'When MEGA quota runs out','vs.no6':'✕ hangs, errors out','vs.y6':'auto-pause + countdown resume',
  'vs.r7':'UI themes','vs.no7':'system grey only','vs.y7':"native workbench, dark / light follows system",
- 'vs.r9':'MEGA accounts & cloud drive','vs.no9':'✕ anonymous downloads only','vs.y9':'multi-account, drive browsing, folder subscriptions, private resume',
+ 'vs.r9':'MEGA accounts, cloud drive & subscriptions','vs.no9':'✕ anonymous downloads only','vs.y9':'multi-account, drive browsing, cloud / public share subscriptions, private resume',
  'vs.r8':'Maintenance','vs.no8':'✕ abandoned','vs.y8':'200+ fixes, Issues answered',
  'dl.kicker':'Download','dl.title':'Two packages,<span class="grad-text">one program</span>.','dl.desc':'Get the latest stable release from GitHub. Download counts are checked every 5 minutes.',
  'dl.a1':'Portable <small data-asset-size="zip">.ZIP</small>','dl.a2':'Extract and run. No installer or admin rights needed.',
@@ -208,37 +220,31 @@ en:{
  'cl.b1':'Same-name downloads no longer corrupt each other; extraction no longer overwrites same-named originals',
  'cl.b2':'After an interrupted extraction or verification, the finished file is verified and reused',
  'cl.b3':'Short byte-range requests for streaming return the correct bytes',
- 'cl.c1':'Slow downloads are no longer killed by the “stall watchdog” — if progress moves, it never aborts',
- 'cl.c2':'RAR multi-volume fixed: legacy .r00/.r01 naming + password-protected volumes',
- 'cl.c3':'Dark-mode menu bar reskinned; silent config loss cured at the root',
- 'cl.d1':'Stability sweep: 36 audited fixes (crashes / silent data loss / deadlocks)',
- 'cl.d2':'Friendly errors for shared-folder network failures (Issue #6)',
- 'cl.d3':'Folder packages show their real MEGA names',
  'cl.more':'All releases & full changelog',
  'faq.kicker':'FAQ','faq.title':'Frequently asked.',
- 'faq.desc':'Common questions about accounts, subscriptions, downloads, upgrades and languages. Expand an answer on the right.',
+ 'faq.desc':'Common questions about accounts, public shares, subscriptions, downloads, upgrades and languages. Expand an answer on the right.',
  'faq.help':'Still stuck? Open an Issue ↗',
  /* 首条「杀毒软件提示」已移除；其余 key 沿用 q2..q9，避免影响既有翻译映射。 */
  'faq.q2':'It says quota exceeded.','faq.a2':'MEGA limits free accounts and IPs. The app <b>auto-pauses and resumes after a countdown</b>; since 2.6.5 a public link <b>rotates to the next eligible account</b>, while a private task stays with its account and shows the retry countdown. If you can\u2019t wait, enable “quota breakthrough mode” in Settings.',
- 'faq.q3':"Do I need to rebuild my settings or queue for 2.6.6?",'faq.a3':"No. Close the application, then replace the EXE for the single-file edition or replace the application files from the ZIP. Settings and the queue remain in <b>%LOCALAPPDATA%\\MegaDownloader\\</b>; resume data and manual language choices are preserved.",
+ 'faq.q3':"Do I need to rebuild my settings or queue for 2.6.7?",'faq.a3':"No. Close the application, then replace the EXE for the single-file edition or replace the application files from the ZIP. Settings and the queue remain in <b>%LOCALAPPDATA%\\MegaDownloader\\</b>; resume data and manual language choices are preserved.",
  'faq.q4':'Does the schedule need the app running?','faq.a4':'Yes — 2.6 offers no wake timers or background service, so the app must stay open. The window crosses midnight, pauses at the end and survives a restart; manually paused tasks are not resumed, and a quota wait is not bypassed.',
  'faq.q5':'Is download speed limited?','faq.a5':'Not by the app — multi-threading will max out your bandwidth. Global or per-task speed caps are there when you want them.',
  'faq.q6':'Do old links still work? Admin rights?','faq.a6':'Legacy #! links, mega:// encrypted links and ELC containers are all supported. It\u2019s portable and needs no admin rights.',
  'faq.q7':'Mac / Linux version?','faq.a7':'No — it\u2019s WinForms, Windows only. Enable the built-in web interface to manage downloads from any device\u2019s browser.',
  'faq.q8':'How do I follow the system language?','faq.a8':"Choose the system language option in Settings → General → Language, save and restart. New configurations match the Windows display language; manual choices stay. 11 built-in languages include Simplified and Traditional Chinese; 2.6.6 filled the gaps in nine packs, with English as fallback.",
  'cta.kicker':'Ready?','cta.h':'Download the classic.<br><span class="grad-text">Again.</span>',
- 'cta.sub':"From the rebuilt workbench to accounts, the cloud drive and folder subscriptions, improvements keep coming. A Star helps more people find the project.",
+ 'cta.sub':"From the rebuilt workbench to accounts, the cloud drive and public share subscriptions, the fixes and speed-ups keep coming. A Star helps more people find the project.",
  'cta.btn1':'Get the latest','cta.btn2':'Give a Star',
  'cta.note':'Found a bug? File an Issue — many recent fixes started as user reports.',
- 'foot.tag':"The classic MEGA downloader, ready for today. 2.6.6: cloud folder subscriptions, wait reasons, 11 UI languages and active maintenance.",
+ 'foot.tag':"The classic MEGA downloader, ready for today. 2.6.7: public share subscriptions, an identity per subscription, faster completion checks and active maintenance.",
  'foot.h1':'Project','foot.l1':'GitHub repo','foot.l2':'Download latest','foot.l3':'Report an issue',
  'foot.h2':'Site','foot.l4':'Site source','foot.l5':'Production site','foot.l6':'FAQ',
  'foot.legal1':'Unofficial project, not affiliated with MEGA Ltd. Derived from decompilation of third-party published software, solely to fix compatibility and restore usability.',
- 'ticker':['v2.6.6 cloud subscriptions ✓','daily folder check ✓','extension filter ✓','queue automatically or confirm ✓','cloud subfolders kept ✓','wait reasons in queue ✓','jump to first failure ✓','library pages hardened ✓','11 languages · 684 keys ✓','MEGA accounts ✓','cloud drive browse ✓','private resume ✓','two-step batch add ✓','Ctrl+F search ✓','scheduled downloads ✓','mega.nz/file ✓','legacy #! links ✓','MIT open source ✓']
+ 'ticker':['v2.6.7 public share subscriptions ✓','backfill or follow new ✓','anonymous or one account ✓','no sign-in needed ✓','cloud and public subs together ✓','pause all checks ✓','512 MiB verify in 0.20 s ✓','553 MB/s AES decrypt ✓','finished tasks end at 100% ✓','11 languages · 684 keys ✓','MEGA accounts ✓','cloud drive browse ✓','two-step batch add ✓','Ctrl+F search ✓','scheduled downloads ✓','mega.nz/file ✓','legacy #! links ✓','MIT open source ✓']
 },
 zh:{
  'quota.done':'已恢复，继续下载','quota.wait':'配额恢复倒计时',
- 'ticker':['v2.6.6 云盘订阅 ✓','每日检查 ✓','按扩展名筛选 ✓','自动入队或先确认 ✓','保留云端子目录 ✓','队列说明等待原因 ✓','跳到首个失败 ✓','库页面安全加固 ✓','11 种语言 · 684 键 ✓','MEGA 账号 ✓','云盘浏览 ✓','私有文件续传 ✓','两步批量添加 ✓','Ctrl+F 搜索 ✓','定时下载 ✓','mega.nz/file ✓','旧版 #! 链接 ✓','MIT 开源 ✓']
+ 'ticker':['v2.6.7 公开分享订阅 ✓','补齐已有或只跟新增 ✓','匿名或指定账号 ✓','无需登录 ✓','云盘与公开订阅一起管 ✓','暂停全部定时检查 ✓','512 MiB 校验 0.20 秒 ✓','解密 553 MB/s ✓','完成态进度收尾 100% ✓','11 种语言 · 684 键 ✓','MEGA 账号 ✓','云盘浏览 ✓','两步批量添加 ✓','Ctrl+F 搜索 ✓','定时下载 ✓','mega.nz/file ✓','旧版 #! 链接 ✓','MIT 开源 ✓']
 }};
 
 var langNow='zh';
@@ -271,7 +277,7 @@ function applyLang(l){
   });
   buildTicker();
   syncMenuLabel();
-  document.title=l==='en'?'MegaDownloader Revival 2.6.6 — cloud folder subscriptions':'MegaDownloader Revival 2.6.6 — 云盘目录订阅与自动下载';
+  document.title=l==='en'?'MegaDownloader Revival 2.6.7 — public share subscriptions':'MegaDownloader Revival 2.6.7 — 公开分享订阅与下载加速';
   scramble($('.hero h1 .grad-text'));
   syncMockTheme();
   syncQuotaLabel();
@@ -810,7 +816,7 @@ if(finePointer)$$('.cell').forEach(function(c){
 
 /* ========== 工作台 2.6 演示(两步添加 / 文件树 / 搜索 / 定时) ========== */
 var wbWin=$('.wb-win'),wbPanelTitle=$('#wbPanelTitle'),wbView='add';
-var WB_TITLE={zh:{add:'粘贴 MEGA 链接',pick:'选择文件',sched:'定时下载',drive:'我的云盘',subs:'云盘订阅'},en:{add:'Paste MEGA links',pick:'Pick files',sched:'Scheduled downloads',drive:'My drive',subs:'Cloud subscriptions'}};
+var WB_TITLE={zh:{add:'粘贴 MEGA 链接',pick:'选择文件',sched:'定时下载',drive:'我的云盘',subs:'云盘订阅',pub:'公开分享订阅'},en:{add:'Paste MEGA links',pick:'Pick files',sched:'Scheduled downloads',drive:'My drive',subs:'Cloud subscriptions',pub:'Public share subscriptions'}};
 if(wbPanelTitle)wbPanelTitle.removeAttribute('data-i18n');
 function wbSyncPanelTitle(){
   if(!wbPanelTitle)return;
@@ -841,6 +847,7 @@ function wbSetMode(mode){
   else if(mode==='schedule')wbShowView('sched');
   else if(mode==='drive')wbShowView('drive');
   else if(mode==='subs')wbShowView('subs');
+  else if(mode==='pub')wbShowView('pub');
   else if(mode==='search'){
     var inp=$('#wbSearch');
     if(inp){wbFilterTasks();try{inp.focus({preventScroll:true})}catch(e){inp.focus()}}
@@ -932,6 +939,46 @@ if(wbSubsCheck&&wbSubs){
     },950);
   });
 }
+/* 公开分享订阅演示:补齐范围 / 下载身份 / 订阅 */
+var wbPubScope=$('#wbPubScope'),wbPubId=$('#wbPubId'),wbPubBtn=$('#wbPubBtn');
+function wbPubAdd(){
+  var backfill=wbPubScope&&$$('i',wbPubScope)[1]&&$$('i',wbPubScope)[1].classList.contains('on');
+  $$('[data-pub-add]').forEach(function(el){el.textContent=backfill?'39':'0'});
+}
+if(wbPubScope){
+  $$('i',wbPubScope).forEach(function(opt){
+    opt.addEventListener('click',function(){
+      $$('i',wbPubScope).forEach(function(o){o.classList.toggle('on',o===opt)});
+      wbPubAdd();
+    });
+  });
+  wbPubAdd();
+}
+if(wbPubId){
+  $$('i',wbPubId).forEach(function(opt){
+    opt.addEventListener('click',function(){$$('i',wbPubId).forEach(function(o){o.classList.toggle('on',o===opt)})});
+  });
+}
+if(wbPubBtn){
+  wbPubBtn.addEventListener('click',function(){
+    if(wbPubBtn.classList.contains('is-done'))return;
+    wbPubBtn.classList.add('is-done');
+    var add=parseInt(($('[data-pub-add]')||{}).textContent,10)||0;
+    var el=$('#wbToast');
+    if(!el)return;
+    el.textContent=(langNow==='en'?'Subscribed · daily 02:00 check':'已订阅 · 每日 02:00 检查')+
+      (add>0?' · '+add+(langNow==='en'?' files queued':' 个文件加入队列'):'');
+    el.classList.add('on');
+    clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('on')},2800);
+  });
+}
+/* 能力卡:订阅范围与身份的轻量切换 */
+$$('.pm-opts').forEach(function(box){
+  $$('i',box).forEach(function(opt){opt.addEventListener('click',function(){$$('i',box).forEach(function(o){o.classList.toggle('on',o===opt)})})});
+});
+$$('.pm-ids').forEach(function(box){
+  $$('i',box).forEach(function(opt){opt.addEventListener('click',function(){$$('i',box).forEach(function(o){o.classList.toggle('on',o===opt)})})});
+});
 $('#wbPanelClose')&&$('#wbPanelClose').addEventListener('click',function(){wbSetMode('list')});
 $('#wbPanelClose')&&$('#wbPanelClose').addEventListener('keydown',function(e){
   if(e.key==='Enter'||e.key===' '){e.preventDefault();wbSetMode('list')}
