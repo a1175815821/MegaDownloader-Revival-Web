@@ -3,34 +3,34 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>MegaDownloader Revival 2.6.7 — 公开分享订阅与下载加速</title>
-<meta name="description" content="MegaDownloader Revival 2.6.7：在添加链接的预检里把公开分享目录设为订阅，补齐已有文件或只跟今后的新增与更新，每个订阅自选匿名或某个 MEGA 账号。下载解密与完成校验提速，512 MiB 文件校验约 0.2 秒；订阅设置可暂停全部定时检查。单文件免安装，Windows 7 SP1+，MIT 开源。">
+<title>MegaDownloader Revival 2.6.8 — 系统性修复与订阅健壮性</title>
+<meta name="description" content="MegaDownloader Revival 2.6.8：设置取消不再残留，右键重置保留断点，删除解压中的任务会回滚输出，云盘订阅冲突只跳过该订阅；公开分享子文件链接统一解析。单文件免安装，Windows 7 SP1+，MIT 开源。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MegaDownloader Revival">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:url" content="https://megadownloader-revival-web.a1175815821.workers.dev/">
-<meta property="og:title" content="MegaDownloader Revival 2.6.7 — 公开分享订阅与下载加速">
-<meta property="og:description" content="v2.6.7：把公开分享目录设为订阅，补齐已有或只跟新增与更新，每个订阅可选下载身份；512 MiB 完成校验 3.64 s → 0.20 s。单文件免安装，MIT 开源。">
-<meta property="og:image" content="https://megadownloader-revival-web.a1175815821.workers.dev/og.png?v=2.6.7">
+<meta property="og:title" content="MegaDownloader Revival 2.6.8 — 系统性修复">
+<meta property="og:description" content="v2.6.8：取消设置不留痕、重置保留断点、删除解压任务回滚输出、订阅冲突隔离；Release 66 个用例、1476 项断言通过。单文件免安装，MIT 开源。">
+<meta property="og:image" content="https://megadownloader-revival-web.a1175815821.workers.dev/og.png?v=2.6.8">
 <link rel="canonical" href="https://megadownloader-revival-web.a1175815821.workers.dev/">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="MegaDownloader Revival 2.6.7 · 公开分享订阅、每个订阅的下载身份与更快的完成校验">
-<meta name="twitter:image" content="https://megadownloader-revival-web.a1175815821.workers.dev/og.png?v=2.6.7">
+<meta property="og:image:alt" content="MegaDownloader Revival 2.6.8 · 系统性修复、重置保留断点与订阅冲突隔离">
+<meta name="twitter:image" content="https://megadownloader-revival-web.a1175815821.workers.dev/og.png?v=2.6.8">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="MegaDownloader Revival 2.6.7 — public share subscriptions">
-<meta name="twitter:description" content="Subscribe to a folder inside a public share, backfill existing files or follow only new ones, choose an identity per subscription, and verify a 512 MiB download in about 0.2 s. Single-file portable, MIT.">
+<meta name="twitter:title" content="MegaDownloader Revival 2.6.8 — systematic fixes">
+<meta name="twitter:description" content="Cancel settings without residue, Reset without losing resume progress, deleting an extracting task rolls back its output, and one subscription conflict no longer blocks the whole check. Single-file portable, MIT.">
 <meta name="theme-color" content="#05060b">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff4655'/%3E%3Cstop offset='1' stop-color='%23ff8a3d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 7v11'/%3E%3Cpath d='M10.5 13.5 16 19l5.5-5.5'/%3E%3Cpath d='M9 24.5h14'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=2.6.7-1">
+<link rel="stylesheet" href="assets/css/style.css?v=2.6.8-1">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"MegaDownloader Revival","alternateName":"MegaDownloader","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 7 SP1 or later","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://github.com/a1175815821/MegaDownloader-Revival/releases/latest","codeRepository":"https://github.com/a1175815821/MegaDownloader-Revival","license":"https://opensource.org/licenses/MIT","inLanguage":["zh-CN","en"],"description":"经典 MEGA 下载器复活版 2.6.7：公开分享目录可在预检里直接设为订阅，补齐已有文件或只跟踪新增与更新，每个订阅自选匿名或某个账号；512 MiB 完成校验约 0.2 秒。多账号登录、云盘浏览、私有文件断点续传；公开链接仍可匿名下载，单文件免安装，MIT 开源。"}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"MegaDownloader Revival","alternateName":"MegaDownloader","softwareVersion":"2.6.8","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 7 SP1 or later","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://github.com/a1175815821/MegaDownloader-Revival/releases/latest","codeRepository":"https://github.com/a1175815821/MegaDownloader-Revival","license":"https://opensource.org/licenses/MIT","inLanguage":["zh-CN","en"],"description":"经典 MEGA 下载器复活版 2.6.8：设置取消不留痕、重置保留断点、删除解压任务回滚输出、云盘订阅冲突只跳过该订阅；公开分享子文件链接统一解析。多账号登录、云盘浏览、私有文件断点续传；公开链接仍可匿名下载，单文件免安装，MIT 开源。"}
 </script>
-<script src="assets/js/main.js?v=2.6.7-1" defer></script>
+<script src="assets/js/main.js?v=2.6.8-1" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#mainContent" data-i18n="nav.skip">跳至主要内容</a>
@@ -39,7 +39,7 @@
 <div id="intro" hidden aria-hidden="true">
   <div class="intro-box">
     <span class="logo-badge"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m7 10 5 5 5-5"/><path d="M5 19h14"/></svg></span>
-    <span class="intro-word">MEGADOWNLOADER · REVIVAL 2.6.7</span>
+    <span class="intro-word">MEGADOWNLOADER · REVIVAL 2.6.8</span>
   </div>
 </div>
 
@@ -64,7 +64,7 @@
     </a>
     <div class="nav-links" id="navLinks">
       <a href="#story" data-i18n="nav.story">复活记</a>
-      <a href="#workbench" class="nav-new"><span data-i18n="nav.workbench">工作台</span><i>2.6.7</i></a>
+      <a href="#workbench" class="nav-new"><span data-i18n="nav.workbench">工作台</span><i>2.6.8</i></a>
       <a href="#features" data-i18n="nav.features">能力</a>
       <a href="#vs" data-i18n="nav.vs">对比</a>
       <a href="#download" data-i18n="nav.download">下载</a>
@@ -94,20 +94,20 @@
     <div class="stage-ring r2"></div>
     <div class="stage-beam"></div>
     <div class="stage-word">REVIVAL</div>
-    <div class="stage-num">2.6.7</div>
+    <div class="stage-num">2.6.8</div>
   </div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <div class="hero-flags" data-reveal>
         <div class="hero-badge"><span class="pulse"></span><span data-i18n="hero.badge">GitHub 稳定版本 · 活跃维护中</span></div>
-        <div class="hero-flag"><span data-i18n="hero.flag">2.6.7 · 公开分享订阅</span></div>
+        <div class="hero-flag"><span data-i18n="hero.flag">2.6.8 · 系统性修复</span></div>
       </div>
       <h1 data-reveal style="--d:.08s">
         <span class="h1-top" data-i18n-html="hero.h1a">经典 MEGA 下载器</span>
-        <span class="h1-accent grad-text" data-i18n-html="hero.h1b">2.6.7，订阅公开分享。</span>
+        <span class="h1-accent grad-text" data-i18n-html="hero.h1b">2.6.8，<br>把该修的修透。</span>
       </h1>
       <p class="hero-sub" data-reveal style="--d:.16s">
-        <span data-i18n-html="hero.sub">公开分享里的目录也能设为<b>订阅</b>：一次补齐已有文件，或只跟今后的新增与更新；每个订阅自选匿名或某个账号。下载与完成校验同时提速，大文件下完不用再干等。</span>
+        <span data-i18n-html="hero.sub">这轮不堆新功能，只把日常最容易踩的坑修平：取消设置不留痕、右键重置不丢断点、删除解压任务会回滚输出、单个订阅冲突不再拖垮整轮检查。</span>
       </p>
       <div class="hero-ctas" data-reveal style="--d:.24s">
         <a class="btn btn-primary" href="https://github.com/a1175815821/MegaDownloader-Revival/releases/latest" target="_blank" rel="noopener">
@@ -216,7 +216,7 @@
           <span class="mock-state"><i></i><span data-i18n="mock.running">运行中</span></span>
         </div>
       </div>
-      <div class="sticker" aria-hidden="true"><b>2.6.7</b><span>PUBLIC SHARE<br>SUBSCRIPTIONS</span></div>
+      <div class="sticker" aria-hidden="true"><b>2.6.8</b><span>SYSTEMATIC<br>FIXES</span></div>
       <div class="mock-pool" aria-hidden="true"></div>
     </div>
   </div>
@@ -264,9 +264,9 @@
           <p data-i18n-html="story.t5p">界面整层推翻重写：<b>全新工作台、两步批量添加、文件树勾选、任务搜索、定时下载</b>。引擎没换，外壳重造 —— 这是复活以来最大的一次更新。</p>
         </div>
         <div class="tl-item hot" data-reveal>
-          <span class="tl-year">2026 — v2.6.5 → 2.6.7</span>
+          <span class="tl-year">2026 — v2.6.5 → 2.6.8</span>
           <h3 data-i18n="story.t6h">云盘与订阅</h3>
-          <p data-i18n-html="story.t6p">接入 MEGA 账号与云盘：<b>多账号登录、按任务选择下载身份、分享目录浏览</b>。收藏目录与公开分享都能设为订阅，还能为每个订阅固定下载身份。</p>
+          <p data-i18n-html="story.t6p">接入 MEGA 账号与云盘：<b>多账号登录、按任务选择下载身份、分享目录浏览</b>。收藏目录与公开分享都能设为订阅；2.6.8 起重置保留断点、解压可回滚。</p>
         </div>
       </div>
     </div>
@@ -276,8 +276,8 @@
 <!-- ================= 巨字动能带 ================= -->
 <div class="megaband" aria-hidden="true">
   <div class="mb-track">
-    <span>PUBLIC SHARE SUBS <em>2.6.7</em></span><i>✳</i><span class="out">BACKFILL OR FOLLOW</span><i>✳</i><span>PER-SUB IDENTITY</span><i>✳</i><span class="out">0.2 S VERIFY</span><i>✳</i><span>553 MB/S AES</span><i>✳</i><span class="out">200<em>+</em> FIXES</span><i>✳</i>
-    <span>PUBLIC SHARE SUBS <em>2.6.7</em></span><i>✳</i><span class="out">BACKFILL OR FOLLOW</span><i>✳</i><span>PER-SUB IDENTITY</span><i>✳</i><span class="out">0.2 S VERIFY</span><i>✳</i><span>553 MB/S AES</span><i>✳</i><span class="out">200<em>+</em> FIXES</span><i>✳</i>
+    <span>SYSTEMATIC FIXES <em>2.6.8</em></span><i>✳</i><span class="out">RESET KEEPS PROGRESS</span><i>✳</i><span>EXTRACT ROLLBACK</span><i>✳</i><span class="out">SUBS ISOLATED</span><i>✳</i><span>0.2 S VERIFY</span><i>✳</i><span class="out">200<em>+</em> FIXES</span><i>✳</i>
+    <span>SYSTEMATIC FIXES <em>2.6.8</em></span><i>✳</i><span class="out">RESET KEEPS PROGRESS</span><i>✳</i><span>EXTRACT ROLLBACK</span><i>✳</i><span class="out">SUBS ISOLATED</span><i>✳</i><span>0.2 S VERIFY</span><i>✳</i><span class="out">200<em>+</em> FIXES</span><i>✳</i>
   </div>
 </div>
 
@@ -287,26 +287,26 @@
   <div class="wb-glow" aria-hidden="true"></div>
   <div class="wrap">
     <div class="sec-head" data-reveal>
-      <span class="kicker"><i class="idx">02</i><span data-i18n="wb.kicker">Workbench · 工作台 2.6.7</span></span>
-      <h2 class="sec-title" data-i18n-html="wb.title">熟悉的工作台，<br><span class="grad-text">公开分享也能订阅</span>。</h2>
-      <p class="sec-desc" data-i18n="wb.desc">2.6 重建工作台，2.6.5 接入账号与云盘，2.6.6 让收藏目录按计划更新，2.6.7 连公开分享也能订阅，并给每个订阅固定下载身份。</p>
+      <span class="kicker"><i class="idx">02</i><span data-i18n="wb.kicker">Workbench · 工作台 2.6.8</span></span>
+      <h2 class="sec-title" data-i18n-html="wb.title">熟悉的工作台，<br><span class="grad-text">用起来更稳</span>。</h2>
+      <p class="sec-desc" data-i18n="wb.desc">2.6 重建工作台，2.6.5 接入账号与云盘，2.6.6 / 2.6.7 让云盘与公开分享都能订阅；2.6.8 把重置、解压与订阅检查的边角修稳。</p>
     </div>
 
     <div class="delta release-highlights">
       <article class="d-card" data-reveal>
-        <div class="d-top"><span class="d-new-v">2.6.7</span><span data-i18n="update.pubTag">公开分享订阅</span></div>
-        <h3 data-i18n="update.pubTitle">公开目录，也能设成订阅</h3>
-        <p data-i18n="update.pubDesc">预检里选中公开分享中的目录，点「订阅此目录…」；补齐已有文件或只跟今后的新增与更新，保存前显示匹配、已入队与已下载数量。</p>
+        <div class="d-top"><span class="d-new-v">2.6.8</span><span data-i18n="update.resetTag">重置与重试</span></div>
+        <h3 data-i18n="update.resetTitle">「重置」不再从零重下</h3>
+        <p data-i18n="update.resetDesc">与「全部重试」「强制下载」统一语义：永久失败跳过，配额失败与已交付成品保留断点，只清普通失败的进度。</p>
       </article>
       <article class="d-card" data-reveal style="--d:.08s">
-        <div class="d-top"><span class="d-new-v">2.6.7</span><span data-i18n="update.idTag">每个订阅一个身份</span></div>
-        <h3 data-i18n="update.idTitle">匿名或账号，订阅自己定</h3>
-        <p data-i18n="update.idDesc">每个公开订阅固定为匿名或某个 MEGA 账号；目录检查始终走公开链接，账号退出也不漏更新，等待该账号的任务会明确说明。</p>
+        <div class="d-top"><span class="d-new-v">2.6.8</span><span data-i18n="update.extTag">解压与关机</span></div>
+        <h3 data-i18n="update.extTitle">删除解压任务，不再留孤儿</h3>
+        <p data-i18n="update.extDesc">删除正在解压的任务会停止解压并回滚输出；正常关机打断的解压记为待续传，重启后继续，不再误报失败。</p>
       </article>
       <article class="d-card" data-reveal style="--d:.16s">
-        <div class="d-top"><span class="d-new-v">2.6.7</span><span data-i18n="update.perfTag">下载与校验</span></div>
-        <h3 data-i18n="update.perfTitle">下完不用再干等</h3>
-        <p data-i18n="update.perfDesc">解密改用缓冲池与系统 AES 批量处理，完成校验整 chunk CBC + 并行；512 MiB 文件实测从 3.64 秒降到约 0.20 秒。</p>
+        <div class="d-top"><span class="d-new-v">2.6.8</span><span data-i18n="update.subTag">订阅与链接</span></div>
+        <h3 data-i18n="update.subTitle">一个冲突，不再拖垮整轮</h3>
+        <p data-i18n="update.subDesc">云盘订阅目录冲突只跳过该订阅；公开分享子文件链接统一展开，重命名进入扩展名筛选也能识别。</p>
       </article>
     </div>
 
@@ -644,31 +644,31 @@
     </div>
 
     <!-- 2.6.6 原生窗口截图，示例数据；缺图自动隐藏 -->
-    <p class="shots-note" data-shots-note data-i18n="wb.shotsNote" hidden>2.6.6 原生界面 · 与 2.6.7 一致 · 简体中文示例数据 · 点击图片查看原图；上方为交互演示。</p>
+    <p class="shots-note" data-shots-note data-i18n="wb.shotsNote" hidden>2.6.6 原生界面 · 与 2.6.8 一致 · 简体中文示例数据 · 点击图片查看原图；上方为交互演示。</p>
     <div class="wb-shots" data-shots hidden>
-      <figure class="shot" data-shot="assets/img/workbench-dark.png?v=2.6.7,assets/img/workbench-light.png?v=2.6.7" hidden>
+      <figure class="shot" data-shot="assets/img/workbench-dark.png?v=2.6.8,assets/img/workbench-light.png?v=2.6.8" hidden>
         <a target="_blank" rel="noopener"><img alt="工作台主界面与下载身份" data-i18n-alt="wb.shot1" loading="lazy" decoding="async" width="1196" height="759"></a>
         <figcaption><b>2.6.6</b> <span data-i18n="wb.shot1">工作台主界面与下载身份</span></figcaption>
       </figure>
-      <figure class="shot" data-shot="assets/img/mega-drive.png?v=2.6.7,assets/img/mega-drive.png?v=2.6.7" hidden>
+      <figure class="shot" data-shot="assets/img/mega-drive.png?v=2.6.8,assets/img/mega-drive.png?v=2.6.8" hidden>
         <a target="_blank" rel="noopener"><img alt="云盘浏览与批量选择" data-i18n-alt="wb.shot4" loading="lazy" decoding="async" width="956" height="665"></a>
         <figcaption><b>2.6.6</b> <span data-i18n="wb.shot4">云盘浏览与批量选择</span></figcaption>
       </figure>
-      <figure class="shot" data-shot="assets/img/preflight.png?v=2.6.7,assets/img/preflight.png?v=2.6.7" hidden>
+      <figure class="shot" data-shot="assets/img/preflight.png?v=2.6.8,assets/img/preflight.png?v=2.6.8" hidden>
         <a target="_blank" rel="noopener"><img alt="文件预检与目录勾选" data-i18n-alt="wb.shot2" loading="lazy" decoding="async" width="976" height="639"></a>
         <figcaption><b>2.6.6</b> <span data-i18n="wb.shot2">文件预检与目录勾选</span></figcaption>
       </figure>
-      <figure class="shot" data-shot="assets/img/settings-dark.png?v=2.6.7,assets/img/settings-light.png?v=2.6.7" hidden>
+      <figure class="shot" data-shot="assets/img/settings-dark.png?v=2.6.8,assets/img/settings-light.png?v=2.6.8" hidden>
         <a target="_blank" rel="noopener"><img alt="设置与自动语言选择" data-i18n-alt="wb.shot3" loading="lazy" decoding="async" width="896" height="689"></a>
         <figcaption><b>2.6.6</b> <span data-i18n="wb.shot3">设置与自动语言选择</span></figcaption>
       </figure>
-      <figure class="shot" data-shot="assets/img/mega-account.png?v=2.6.7,assets/img/mega-account.png?v=2.6.7" hidden>
+      <figure class="shot" data-shot="assets/img/mega-account.png?v=2.6.8,assets/img/mega-account.png?v=2.6.8" hidden>
         <a target="_blank" rel="noopener"><img alt="队列中的下载身份" data-i18n-alt="wb.shot5" loading="lazy" decoding="async" width="1196" height="759"></a>
         <figcaption><b>2.6.6</b> <span data-i18n="wb.shot5">队列中的下载身份</span></figcaption>
       </figure>
     </div>
 
-    <!-- 2.6.7 完成校验与下载解密基准 -->
+    <!-- 2.6.7 完成校验与下载解密基准，2.6.8 沿用 -->
     <div class="boot" id="performance" data-reveal>
       <div class="boot-copy">
         <span class="boot-k"><i></i>BENCHMARK · <span data-i18n="boot.k">完成校验与下载解密</span></span>
@@ -745,7 +745,7 @@
         <div class="c-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff4655" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 11v6M9 14h6"/></svg></div>
         <span class="tag new">v2.6.7</span>
         <h3 data-i18n="feat.f12h">公开分享订阅</h3>
-        <p data-i18n="feat.f12p">公开分享中的目录直接设为订阅：补齐已有文件，或只跟今后的新增与更新；每个订阅还能自选匿名或某个账号。</p>
+        <p data-i18n="feat.f12p">公开分享中的目录直接设为订阅：补齐已有文件，或只跟今后的新增与更新；重命名进入扩展名筛选也能识别，每个订阅还能自选匿名或某个账号。</p>
         <div class="mini-visual pubmini">
           <div class="pm-top"><span class="pm-folder">📁 2026.Assets</span><span class="pm-badge" data-i18n="feat.f12pub">公开</span></div>
           <div class="pm-row">
@@ -770,7 +770,7 @@
         <div class="c-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#56e1ff" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/><path d="M8 10.5h5"/></svg></div>
         <span class="tag new">v2.6</span>
         <h3 data-i18n="feat.f3h">批量添加与查找</h3>
-        <p data-i18n="feat.f3p">粘贴一批链接，先解析再勾选，整目录三态选择；Ctrl+F 直接定位包名、文件名或路径。</p>
+        <p data-i18n="feat.f3p">粘贴一批链接，先解析再勾选，整目录三态选择；现代 /folder、旧版 #! 与公开子文件链接统一解析，Ctrl+F 直接定位。</p>
         <div class="mini-visual multmini">
           <div class="steps">
             <span class="st on"><i>1</i><span data-i18n="feat.f3a">粘贴链接</span></span>
@@ -796,8 +796,8 @@
       </div>
       <div class="cell c4" data-reveal style="--d:.08s">
         <div class="c-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5c8aff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9.5 5 2.5-5 2.5z" fill="#5c8aff" stroke="none"/></svg></div>
-        <h3 data-i18n="feat.f7h">边下边播</h3>
-        <p data-i18n="feat.f7p">集成 VLC 流式播放，视频还没下完就能开始看。</p>
+        <h3 data-i18n="feat.f7h">流媒体与库</h3>
+        <p data-i18n="feat.f7p">集成 VLC 流式播放，视频没下完就能看；库管理页可保存、删除与 Open VLC。</p>
         <div class="mini-visual playbar">
           <span class="pbtn"><svg width="13" height="13" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span>
           <div class="bar" style="flex:1;margin:0"><i style="width:62%"></i></div>
@@ -815,25 +815,32 @@
       <div class="cell c4" data-reveal>
         <div class="c-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff4655" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></div>
         <h3 data-i18n="feat.f9h">断点续传 · 自愈</h3>
-        <p data-i18n="feat.f9p">暂停、续传、重启后恢复。失效直链重新获取并保留有效断点，临时占用解除后自动恢复；失败任务自动重试，永久失效的任务除外。</p>
+        <p data-i18n="feat.f9p">暂停、续传、重启后恢复；失效直链重新获取，临时占用自动恢复。2.6.8 起重置与重试统一语义，配额失败和已交付成品保留断点。</p>
         <div class="mini-visual" style="font-family:var(--font-m);font-size:11.5px;color:var(--faint);display:flex;justify-content:space-between">
           <span data-i18n="feat.f9a">断点持久化</span><span style="color:var(--ok)">● ON</span>
         </div>
       </div>
       <div class="cell c4" data-reveal style="--d:.08s">
-        <div class="c-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffc53d" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg></div>
-        <h3 data-i18n="feat.f10h">深 / 浅色主题</h3>
-        <p data-i18n-html="feat.f10p">跟随系统实时切换，也能手动指定。<b>点本站右上角的 🌙 试试</b> —— 应用里的效果一模一样。</p>
-        <div class="mini-visual theme-demo">
-          <div class="sw dark"></div><div class="sw light"></div>
+        <div class="c-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff8a3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5z"/><path d="M4 8.5 12 13l8-4.5"/><path d="M12 13v7"/><path d="M8.5 6.2 16.5 10.7"/></svg></div>
+        <span class="tag new">v2.6.8</span>
+        <h3 data-i18n="feat.f14h">自动解压 · 事务式</h3>
+        <p data-i18n="feat.f14p">RAR / 7Z / ZIP 下载完成自动解压；删除任务会停止并回滚输出，关机打断后重启续解，同一个包的不同密码分开排队。</p>
+        <div class="mini-visual extmini">
+          <div class="ex-row"><span class="ex-ico">7Z</span><span class="ex-name">Assets.part1.rar</span><span class="ex-state" data-i18n="feat.f14state">解压中</span></div>
+          <div class="ex-prog"><i></i></div>
+          <div class="ex-chips">
+            <span data-i18n="feat.f14a">删除 → 回滚</span>
+            <span data-i18n="feat.f14b">关机 → 续解</span>
+            <span data-i18n="feat.f14c">多密码 → 分开</span>
+          </div>
         </div>
       </div>
       <div class="cell c4" data-reveal style="--d:.16s">
         <div class="c-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8b5cff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></div>
         <h3 data-i18n="feat.f11h">还有一整箱</h3>
-        <p data-i18n="feat.f11p">隐写工具、ELC 容器、自动解压 —— 每一样都做到能用为止。</p>
+        <p data-i18n="feat.f11p">隐写工具、ELC 容器，还有一整套小工具 —— 每一样都做到能用为止。</p>
         <div class="chips-row">
-          <span class="chip" data-i18n="feat.f11a">🖼️ 图片/视频隐写</span><span class="chip" data-i18n="feat.f11b">🔐 ELC 容器</span><span class="chip" data-i18n="feat.f11c">🗜️ RAR/7Z/ZIP 自动解压</span><span class="chip" data-i18n="feat.f11e">☁️ 云盘与公开分享订阅</span><span class="chip" data-i18n="feat.f11d">🌐 11 种界面语言</span>
+          <span class="chip" data-i18n="feat.f11a">🖼️ 图片/视频隐写</span><span class="chip" data-i18n="feat.f11b">🔐 ELC 容器</span><span class="chip" data-i18n="feat.f11c">🌗 深 / 浅色主题</span><span class="chip" data-i18n="feat.f11e">☁️ 云盘与公开分享订阅</span><span class="chip" data-i18n="feat.f11d">🌐 11 种界面语言</span>
         </div>
       </div>
     </div>
@@ -916,9 +923,26 @@
 
     <article class="cl-hero" data-reveal>
       <div class="cl-hero-top">
+        <span class="cl-ver">v2.6.8</span>
+        <time class="cl-date" datetime="2026-12-11">2026-12-11</time>
+        <span class="cl-badge" data-i18n="cl.latest">本次更新</span>
+      </div>
+      <h3 data-i18n="cl.h268">一轮系统性修复：八个日常问题，连根处理。</h3>
+      <ul>
+        <li data-i18n="cl.m1">设置窗口每次打开按当前配置重填，取消的编辑不再残留或被误存；手动检查更新加在途守卫，连点不再排队弹出多个结果框</li>
+        <li data-i18n="cl.m2">右键「重置」与「全部重试」「强制下载」统一：永久失败跳过，配额失败与已交付成品保留断点；删除解压中的任务会停止解压并回滚输出，关机打断的解压重启后继续</li>
+        <li data-i18n="cl.m3">云盘订阅目录冲突只跳过该订阅，不再中断整轮检查；公开分享子文件链接（现代、旧版 #F!、mega://、/folder/…/file/…）统一展开，重命名进入扩展名筛选也能识别</li>
+        <li data-i18n="cl.m4">磁盘空间检查不再误报，64 MiB 只作预留提醒；同一压缩包不同密码分开解压；流媒体库管理恢复（保存 / 删除 / Open VLC 改用 POST + CSRF）</li>
+        <li data-i18n="cl.m5">清理 MegaSearchDesktop 旧构建与死代码；Release 完整回归 66 个用例、1476 项断言通过，界面专项 372 项断言通过</li>
+      </ul>
+      <a class="cl-more" href="https://github.com/a1175815821/MegaDownloader-Revival/releases/tag/v2.6.8" target="_blank" rel="noopener"><span data-i18n="cl.release268">查看 2.6.8 完整发布说明</span> →</a>
+    </article>
+
+    <article class="cl-hero cl-previous" data-reveal>
+      <div class="cl-hero-top">
         <span class="cl-ver">v2.6.7</span>
         <time class="cl-date" datetime="2026-11-28">2026-11-28</time>
-        <span class="cl-badge" data-i18n="cl.latest">本次更新</span>
+        <span class="cl-badge" data-i18n="cl.previous">此前更新</span>
       </div>
       <h3 data-i18n="cl.h267">公开分享订阅，外加一轮下载与校验提速。</h3>
       <ul>
@@ -961,23 +985,6 @@
       <a class="cl-more" href="https://github.com/a1175815821/MegaDownloader-Revival/releases/tag/v2.6.5" target="_blank" rel="noopener"><span data-i18n="cl.release265">查看 2.6.5 完整发布说明</span> →</a>
     </article>
 
-    <article class="cl-hero cl-previous" data-reveal>
-      <div class="cl-hero-top">
-        <span class="cl-ver">v2.6.0</span>
-        <span class="cl-date">2026-10-29</span>
-        <span class="cl-badge" data-i18n="cl.major">大版本</span>
-      </div>
-      <h3 data-i18n="cl.h26">复活以来最大的一次界面重写 —— 引擎没换，外壳重造。</h3>
-      <ul>
-        <li data-i18n="cl.a1">工作台整层重制：深浅统一配色、字号与间距，工具栏突出「添加链接」并新增定时入口，侧栏分组独立计数，主列表补标题 / 包数量 / 空结果提示</li>
-        <li data-i18n="cl.a2">添加流程合并为同一个窗口的两步，不再叠加预检弹窗；返回保留链接、设置、搜索、目录展开与勾选，链接未变直接复用预检</li>
-        <li data-i18n="cl.a3">大批量：虚拟列表 + 防抖筛选 + 增量选中统计，后台构建显示处理数量、可随时取消；导入期间新复制的链接先暂存到下一批</li>
-        <li data-i18n="cl.a4">Ctrl+F 任务搜索（包名 / 文件名 / 相对路径）与定时下载（每日时段 / 一次性、跨午夜、到点暂停、重启沿用）正式落地</li>
-        <li data-i18n="cl.a5">首屏不再同步采集性能计数器与 WMI；图标随 DPI 对齐、详情栏可收起、深色列表底色补齐，当时的 10 个语言包同步新增文案</li>
-      </ul>
-      <div class="cl-tags"><span>WORKBENCH</span><span>BATCH ADD</span><span>SEARCH</span><span>SCHEDULE</span><span>STARTUP</span></div>
-    </article>
-
     <div class="cl-grid">
       <div class="cl-card" data-reveal>
         <span class="v">v2.6.4</span><span class="d">2026-11-19</span>
@@ -996,11 +1003,11 @@
         </ul>
       </div>
       <div class="cl-card" data-reveal style="--d:.16s">
-        <span class="v">v2.5.9</span><span class="d">2026-10-28</span>
+        <span class="v">v2.6.0</span><span class="d">2026-10-29</span>
         <ul>
-          <li data-i18n="cl.b1">同名文件同时下载不再互相写坏；解压不再覆盖同名原文件</li>
-          <li data-i18n="cl.b2">解压 / 校验中断后重启，先校验再复用已下完成品</li>
-          <li data-i18n="cl.b3">在线观看短 Range 请求返回正确字节</li>
+          <li data-i18n="cl.a1">工作台整层重制：深浅统一配色、字号与间距，工具栏突出「添加链接」并新增定时入口，主列表补标题 / 包数量 / 空结果提示</li>
+          <li data-i18n="cl.a3">大批量：虚拟列表 + 防抖筛选 + 增量选中统计，后台构建显示处理数量、可随时取消</li>
+          <li data-i18n="cl.a4">Ctrl+F 任务搜索与定时下载正式落地：跨午夜、到点暂停、重启沿用</li>
         </ul>
       </div>
     </div>
@@ -1028,7 +1035,7 @@
           <div class="faq-a"><div><p data-i18n-html="faq.a2">MEGA 对免费账户和 IP 有下载配额限制。程序会<b>自动暂停并倒计时恢复</b>；2.6.5 起公开链接配额用尽会<b>轮换到下一个可用账号</b>，私有任务留在原账号并显示重试倒计时。等不及可开启「配额突破模式」持续重试。</p></div></div>
         </div>
         <div class="faq-item" data-reveal>
-          <button class="faq-q" type="button"><span class="n">03</span><span data-i18n="faq.q3">升级到 2.6.7 要重新配置、重建队列吗？</span><span class="pm">+</span></button>
+          <button class="faq-q" type="button"><span class="n">03</span><span data-i18n="faq.q3">升级到 2.6.8 要重新配置、重建队列吗？</span><span class="pm">+</span></button>
           <div class="faq-a"><div><p data-i18n-html="faq.a3">不需要。先关闭程序，单文件版替换 EXE，ZIP 版解压并替换程序文件。配置与队列仍在 <b>%LOCALAPPDATA%\MegaDownloader\</b>，断点、下载数据和已有手动语言选择保留。</p></div></div>
         </div>
         <div class="faq-item" data-reveal>
@@ -1057,7 +1064,7 @@
         </div>
         <div class="faq-item" data-reveal>
           <button class="faq-q" type="button"><span class="n">10</span><span data-i18n="faq.q10">暂停或重启后，私有文件会从头下载吗？</span><span class="pm">+</span></button>
-          <div class="faq-a"><div><p data-i18n-html="faq.a10">不会。私有任务使用专属的 <b>.mega.part</b> 断点，跨暂停、重置与重启保留，只请求缺失区间；交付前校验整文件 MetaMAC，重名时使用带后缀的安全文件名。</p></div></div>
+          <div class="faq-a"><div><p data-i18n-html="faq.a10">不会。私有任务使用专属的 <b>.mega.part</b> 断点，跨暂停、重置与重启保留，只请求缺失区间；交付前校验整文件 MetaMAC，重名时使用带后缀的安全文件名。2.6.8 起「重置」与「全部重试」统一：配额失败与已交付成品保留断点，永久失效任务不再无意义重下。</p></div></div>
         </div>
         <div class="faq-item" data-reveal>
           <button class="faq-q" type="button"><span class="n">11</span><span data-i18n="faq.q11">订阅什么时候检查？</span><span class="pm">+</span></button>
@@ -1066,6 +1073,10 @@
         <div class="faq-item" data-reveal>
           <button class="faq-q" type="button"><span class="n">12</span><span data-i18n="faq.q12">公开分享订阅和云盘订阅有什么不同？</span><span class="pm">+</span></button>
           <div class="faq-a"><div><p data-i18n-html="faq.a12">公开分享订阅用公开链接检查目录，<b>不需要登录</b>；云盘订阅绑定账号，检查你的云盘目录，需要账号在线。两者都在「订阅」窗口管理，公开订阅可固定匿名或某个账号下载，取消订阅不会删除已入队任务或本地文件。</p></div></div>
+        </div>
+        <div class="faq-item" data-reveal>
+          <button class="faq-q" type="button"><span class="n">13</span><span data-i18n="faq.q13">删除正在解压的任务，会留下文件吗？</span><span class="pm">+</span></button>
+          <div class="faq-a"><div><p data-i18n-html="faq.a13">不会。2.6.8 起删除任务会停止解压并回滚已写出的文件；正常关机打断的解压记为待续传，重启后重新解压，不再误报失败。</p></div></div>
         </div>
       </div>
     </div>
@@ -1105,7 +1116,7 @@
           <span class="logo-badge"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m7 10 5 5 5-5"/><path d="M5 19h14"/></svg></span>
           <span>MegaDownloader<small>REVIVAL <span data-ver></span></small></span>
         </a>
-        <p data-i18n="foot.tag">让经典 MEGA 下载器在今天继续好用。2.6.7：公开分享订阅、每订阅一个身份、更快的完成校验，持续维护。</p>
+        <p data-i18n="foot.tag">让经典 MEGA 下载器在今天继续好用。2.6.8：系统性修复、重置保留断点、订阅检查更稳，持续维护。</p>
       </div>
       <div class="foot-col">
         <h4 data-i18n="foot.h1">项目</h4>

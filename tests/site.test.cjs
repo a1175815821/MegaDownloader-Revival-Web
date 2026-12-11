@@ -148,6 +148,34 @@ test('fresh GitHub data, cache reload, language switches, download links and mob
   } finally { await context.close(); }
 });
 
+test('2.6.8 headline keeps its line break through the scramble animation', async () => {
+  const { context, page } = await setup({ motion: true });
+  try {
+    await page.waitForTimeout(2200);
+    const zh = await page.locator('.hero h1 .grad-text').evaluate(el => ({ html: el.innerHTML, text: el.textContent }));
+    assert.match(zh.html, /<br>/);
+    assert.equal(zh.text, '2.6.8，把该修的修透。');
+    await page.locator('#langBtn').click();
+    await page.waitForTimeout(2200);
+    const en = await page.locator('.hero h1 .grad-text').evaluate(el => ({ html: el.innerHTML, text: el.textContent }));
+    assert.match(en.html, /<br>/);
+    assert.equal(en.text, '2.6.8.Fixed where it matters.');
+  } finally { await context.close(); }
+});
+
+test('2.6.8 fixes appear in the capability matrix, changelog and FAQ', async () => {
+  const { context, page } = await setup({ cache: saved() });
+  try {
+    await synced(page);
+    assert.equal(await page.locator('.cl-hero').first().locator('.cl-ver').textContent(), 'v2.6.8');
+    assert.equal(await page.locator('.cell', { hasText: '自动解压 · 事务式' }).count(), 1);
+    assert.equal(await page.locator('.faq-q', { hasText: '删除正在解压的任务' }).count(), 1);
+    await page.locator('#langBtn').click();
+    assert.equal(await page.locator('.cell', { hasText: 'Transactional auto-extract' }).count(), 1);
+    assert.equal(await page.locator('.faq-q', { hasText: 'deleting an extracting task' }).count(), 1);
+  } finally { await context.close(); }
+});
+
 test('new counts win over an in-progress animation of expired cached values', async () => {
   const { context, page } = await setup({ motion: true, delay: 250, cache: saved({ age: 7 * 3600000 }) });
   try {

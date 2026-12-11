@@ -845,12 +845,17 @@ html[data-theme="light"] .mini-visual{background:rgba(12,14,26,.035)}
 .eq i{width:4px;height:60%;border-radius:2px;background:var(--grad);animation:eq 1s ease-in-out infinite}
 .eq i:nth-child(2){animation-delay:.15s}.eq i:nth-child(3){animation-delay:.3s}.eq i:nth-child(4){animation-delay:.45s}.eq i:nth-child(5){animation-delay:.6s}
 @keyframes eq{0%,100%{height:22%}50%{height:100%}}
-.theme-demo{display:flex;gap:12px;align-items:center}
-.theme-demo .sw{flex:1;height:64px;border-radius:12px;border:1px solid var(--line);position:relative;overflow:hidden}
-.theme-demo .sw.dark{background:linear-gradient(150deg,#0b0d16,#141828)}
-.theme-demo .sw.light{background:linear-gradient(150deg,#f2f3f9,#fff)}
-.theme-demo .sw::after{content:"";position:absolute;left:12px;top:12px;width:34%;height:7px;border-radius:4px;background:var(--grad);opacity:.9}
-.theme-demo .sw::before{content:"";position:absolute;left:12px;bottom:12px;width:62%;height:5px;border-radius:4px;background:currentColor;opacity:.18}
+.extmini{display:grid;gap:8px}
+.ex-row{display:flex;align-items:center;gap:8px;font-family:var(--font-m);font-size:10.5px;color:var(--text);min-width:0}
+.ex-ico{flex:none;padding:2px 5px;border-radius:4px;border:1px solid rgba(255,138,61,.4);background:rgba(255,138,61,.12);color:#ffb37a;font-size:8.5px;font-weight:700}
+.ex-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ex-state{margin-left:auto;flex:none;font-size:8.5px;color:var(--ok)}
+.ex-state::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--ok);margin-right:5px;animation:dotBlink 1.8s ease-in-out infinite}
+.ex-prog{position:relative;height:5px;border-radius:3px;background:rgba(127,127,160,.18);overflow:hidden}
+.ex-prog i{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,#ff4655,#ff8a3d);transform-origin:left;animation:exFill 4.2s cubic-bezier(.3,.7,.3,1) infinite}
+@keyframes exFill{0%{transform:scaleX(.08)}55%{transform:scaleX(.86)}100%{transform:scaleX(1);opacity:.35}}
+.ex-chips{display:flex;flex-wrap:wrap;gap:5px}
+.ex-chips span{font-family:var(--font-m);font-size:8.5px;padding:2px 6px;border-radius:4px;border:1px solid var(--line);color:var(--faint);background:rgba(127,127,160,.06)}
 .chips-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .chips-row .chip{font-size:11px}
 /* 新 mini 视觉:步骤 / 搜索 / 定时 */
@@ -951,10 +956,6 @@ html[lang="zh-CN"] .dl-card.reco::after{content:"推荐"}
 .cl-hero ul{list-style:none;display:grid;gap:8px;max-width:900px}
 .cl-hero li{position:relative;padding-left:20px;color:var(--muted);font-size:14px;line-height:1.62}
 .cl-hero li::before{content:"";position:absolute;left:2px;top:8px;width:7px;height:7px;border-radius:2px;background:var(--grad)}
-.cl-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}
-.cl-tags span{font-family:var(--font-m);font-size:9px;letter-spacing:.12em;padding:3px 8px;border-radius:4px;
-  border:1px solid var(--line2);color:var(--faint);background:rgba(0,0,0,.18)}
-html[data-theme="light"] .cl-tags span{background:rgba(12,14,26,.03)}
 .cl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
 .cl-card{border:1px solid var(--line);border-radius:var(--r-lg);padding:26px;background:var(--panel);backdrop-filter:blur(12px);transition:transform .3s,border-color .3s}
 .cl-card:hover{transform:translateY(-4px);border-color:var(--line2)}

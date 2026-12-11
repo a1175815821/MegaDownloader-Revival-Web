@@ -32,9 +32,9 @@ async function main() {
         figcaption{text-align:right;font-size:11px;color:#8f9bb0;margin-top:12px}
         footer{position:absolute;left:56px;right:56px;bottom:46px;display:flex;justify-content:space-between;font:11px "Segoe UI",sans-serif;letter-spacing:1px;color:#7c8ba5}
       </style>
-      <div class="frame"></div><header><span class="logo"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></span>MegaDownloader Revival<span class="version">V2.6.7</span></header>
-      <main><section><h1>经典 MEGA 下载工作台</h1><h2>2.6.7，订阅公开分享。</h2><p><b>公开分享订阅 · 补齐或只跟新增</b><br>每个订阅自选匿名或某个账号。<br>512 MiB 完成校验从 3.64 s 降到 0.20 s。</p><div class="chips"><span>Windows 7 SP1+</span><span>单文件免安装</span><span>公开分享订阅</span><span>MIT 开源</span></div></section><figure><img src="data:image/png;base64,${capture.toString('base64')}" width="1196" height="759" alt="2.6.7 原生工作台"><figcaption>2.6.6 原生界面 · 与 2.6.7 一致</figcaption></figure></main>
-      <footer><span>PUBLIC SHARE SUBS · PER-SUB IDENTITY · 0.2 S VERIFY</span><span>github.com/a1175815821/MegaDownloader-Revival</span></footer>
+      <div class="frame"></div><header><span class="logo"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></span>MegaDownloader Revival<span class="version">V2.6.8</span></header>
+      <main><section><h1>经典 MEGA 下载工作台</h1><h2>2.6.8，把细节修稳。</h2><p><b>重置保留断点 · 删除解压回滚</b><br>订阅冲突只跳过一条。<br>66 个用例 · 1476 项断言通过。</p><div class="chips"><span>Windows 7 SP1+</span><span>单文件免安装</span><span>系统性修复</span><span>MIT 开源</span></div></section><figure><img src="data:image/png;base64,${capture.toString('base64')}" width="1196" height="759" alt="2.6.8 原生工作台"><figcaption>2.6.6 原生界面 · 与 2.6.8 一致</figcaption></figure></main>
+      <footer><span>SYSTEMATIC FIXES · RESET KEEPS PROGRESS · 1476 ASSERTIONS</span><span>github.com/a1175815821/MegaDownloader-Revival</span></footer>
     </html>`, { waitUntil: 'load' });
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({ path: path.join(root, 'og.png') });

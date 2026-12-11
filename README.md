@@ -4,7 +4,7 @@
 
 ## English
 
-The official landing page for MegaDownloader Revival — updated for 2.6.7 with public share subscriptions, a download identity per subscription, and a faster download and completion-verification path. Static files, no build step.
+The official landing page for MegaDownloader Revival — updated for 2.6.8, a systematic fix round covering Reset semantics, extraction rollback, subscription conflict isolation, unified public subfile link parsing and restored streaming library management. Static files, no build step.
 
 Cloudflare deployment is configured in `wrangler.jsonc`. `.assetsignore` lists the public website files, excluding development dependencies, tests, and local working data from uploads.
 
@@ -45,11 +45,11 @@ Successful values are saved per field. Failed or rate-limited requests keep the 
 
 The panel is decorative only: nothing is downloaded, stored, or sent anywhere. All text is bilingual and the whole section degrades to a static layout with `prefers-reduced-motion`.
 
-### 2.6.7 release content and native screenshots
+### 2.6.8 release content and native screenshots
 
-Curated copy follows the main repository's [v2.6.7 release](https://github.com/a1175815821/MegaDownloader-Revival/releases/tag/v2.6.7) (2026-11-28). The page covers public share subscriptions, the per-subscription download identity, the new “Public shares” source and subscription settings, the 2.6.7 performance work and its fixes, with 2.6.6 / 2.6.5 / 2.6.0 kept as shorter cards and 2.6.4 / 2.6.3 / 2.5.9 in the compact grid. The 2.6 interactive demo remains an illustration of the workbench features, now with a public-share subscription tour entry.
+Curated copy follows the main repository's [v2.6.8 release](https://github.com/a1175815821/MegaDownloader-Revival/releases/tag/v2.6.8) (2026-12-11). The page covers the eight user-visible fixes, the unified Reset / retry rule, extraction rollback and shutdown-safe resume, subscription conflict isolation, unified public subfile link parsing and the restored streaming library, with 2.6.7 / 2.6.6 / 2.6.5 kept as shorter cards and 2.6.4 / 2.6.3 / 2.6.0 in the compact grid. The 2.6 interactive demo remains an illustration of the workbench features, including public-share subscriptions.
 
-The bundled images come unchanged from the v2.6.7 tag's `docs/screenshots/` directory; that tag still ships the 2.6.6 captures because the visible windows did not change. These are native WinForms windows with demonstration data in Simplified Chinese, not live downloads or real accounts.
+The bundled images come unchanged from the v2.6.8 tag's `docs/screenshots/` directory; that tag still ships the 2.6.6 captures because the visible windows did not change. These are native WinForms windows with demonstration data in Simplified Chinese, not live downloads or real accounts.
 
 | Website file in `assets/img/` | Main repository source |
 | --- | --- |
@@ -82,7 +82,7 @@ To use an installed Chrome instead, set `PLAYWRIGHT_CHANNEL=chrome` before runni
 | `index.html` | markup only — structure and copy |
 | `assets/css/style.css` | all styles (design system, components, workbench demo, motion) |
 | `assets/js/main.js` | all logic (i18n, theme, GitHub sync, canvas FX, live demo, workbench tour, screenshot probes) |
-| `assets/img/` | bundled 2.6.6 native captures, still current in 2.6.7 — see the source mapping above |
+| `assets/img/` | bundled 2.6.6 native captures, still current in 2.6.8 — see the source mapping above |
 | `og.png` | 1200×630 share card used by the `og:image` / `twitter:image` tags |
 | `scripts/generate-og.cjs` | local HTML renderer for the share card (not uploaded) |
 | `_headers` | security & cache headers (CSP allows Google Fonts + api.github.com, images are same-origin) |
@@ -93,9 +93,10 @@ To use an installed Chrome instead, set `PLAYWRIGHT_CHANNEL=chrome` before runni
 - Dark/light themes (system-following + manual), zh/en bilingual (browser detection + toggle), mobile section navigation and keyboard-operable workbench tabs
 - Live GitHub sync: stars / total downloads (5-minute checks), latest stable version / package metadata (6-hour cache), last-successful-data fallback
 - Interactive 2.6 workbench recreation: two-step add, tri-state file tree, live task search, schedule panel, cloud-drive browsing, cloud subscriptions and public-share subscriptions
+- 2.6.8 fix highlights: Reset keeps resume progress, deleting an extracting task rolls back, one subscription conflict no longer stalls the round, and public subfile links parse through one path
 - 2.6.7 performance figures: completion verification 3.64 s → 0.20 s for 512 MiB and about 139 → 553 MB/s batch AES decryption, taken from the release notes; the page links to the release for measurement context.
 - Pure-canvas FX: particle network with download beams, live demo download window (3D tilt, throughput graph, quota countdown), decrypt-style headline
-- 2.6.7 release highlights and native screenshot gallery, `prefers-reduced-motion` fully respected, mobile sticky download bar, JSON-LD structured data
+- 2.6.8 release highlights and native screenshot gallery, `prefers-reduced-motion` fully respected, mobile sticky download bar, JSON-LD structured data
 
 Decorative canvas and demo updates stop outside the viewport or while the page is hidden; active canvas loops are capped at 30 FPS, pointer glow stops after settling, and scroll work is batched per frame.
 
@@ -105,7 +106,7 @@ Decorative canvas and demo updates stop outside the viewport or while the page i
 
 ## 中文
 
-MegaDownloader Revival 的官网落地页 —— 已同步 2.6.7 的公开分享订阅、每个订阅的下载身份，以及下载与完成校验提速。纯静态文件，无构建步骤。
+MegaDownloader Revival 的官网落地页 —— 已同步 2.6.8 的系统性修复：重置保留断点、删除解压任务回滚、订阅冲突隔离、公开子文件链接统一解析，以及恢复的流媒体库管理。纯静态文件，无构建步骤。
 
 Cloudflare 部署配置见 `wrangler.jsonc`。`.assetsignore` 指定公开站点文件，开发依赖、测试和本地工作数据不会上传。
 
@@ -146,9 +147,9 @@ python -m http.server 8471
 
 演示不下载、不存储、不上传任何内容。文案中英双语，`prefers-reduced-motion` 下退化为静态布局。
 
-### 2.6.7 版本内容与原生截图
+### 2.6.8 版本内容与原生截图
 
-精选内容依据主仓库 [v2.6.7 发布说明](https://github.com/a1175815821/MegaDownloader-Revival/releases/tag/v2.6.7)（2026-11-28），覆盖公开分享订阅、每个订阅的下载身份、「公开分享」来源与订阅设置、2.6.7 的性能优化与修复，并保留 2.6.6 / 2.6.5 / 2.6.0 的简要卡片，以及 2.6.4 / 2.6.3 / 2.5.9 的紧凑卡片。2.6 交互演示继续展示工作台基础功能，并新增公开分享订阅导览。
+精选内容依据主仓库 [v2.6.8 发布说明](https://github.com/a1175815821/MegaDownloader-Revival/releases/tag/v2.6.8)（2026-12-11），覆盖 8 个用户可感知问题的修复、重置 / 重试统一语义、解压回滚与关机续解、订阅冲突隔离、公开子文件链接统一解析与恢复的流媒体库管理，并保留 2.6.7 / 2.6.6 / 2.6.5 的简要卡片，以及 2.6.4 / 2.6.3 / 2.6.0 的紧凑卡片。2.6 交互演示继续展示工作台基础功能，包括公开分享订阅导览。
 
 站内图片原样取自主仓库该标签的 `docs/screenshots/`；该标签仍沿用 2.6.6 的截图，因为窗口本身没有可见变化。截图使用原生 WinForms 窗口及简体中文示例数据，不涉及真实下载或真实账号。
 
@@ -183,7 +184,7 @@ npm test
 | `index.html` | 纯标记（结构 + 文案） |
 | `assets/css/style.css` | 全部样式（设计系统 / 组件 / 工作台演示 / 动效） |
 | `assets/js/main.js` | 全部逻辑（双语 / 主题 / GitHub 同步 / Canvas 特效 / 仿真演示 / 工作台导览 / 截图探测） |
-| `assets/img/` | 已包含 2.6.6 原生截图，2.6.7 仍沿用，来源映射见上表 |
+| `assets/img/` | 已包含 2.6.6 原生截图，2.6.8 仍沿用，来源映射见上表 |
 | `og.png` | 1200×630 分享卡，供 `og:image` / `twitter:image` 引用 |
 | `scripts/generate-og.cjs` | 分享卡的本地 HTML 渲染脚本（不上传） |
 | `_headers` | 安全与缓存响应头（CSP 放行 Google Fonts 与 api.github.com，图片同源） |
@@ -194,9 +195,10 @@ npm test
 - 深/浅双主题（跟随系统 + 手动切换）、中英双语（浏览器检测 + 手动切换）、手机章节导航与键盘工作台导览
 - GitHub 同步：Stars / 累计下载每 5 分钟检查，最新稳定版本与包信息缓存 6 小时，失败保留上次成功数据
 - 2.6 工作台交互仿真：两步添加、文件树三态勾选、实时任务搜索、定时下载面板、云盘浏览、云盘订阅、公开分享订阅
+- 2.6.8 修复亮点：重置保留断点、删除解压任务回滚、单个订阅冲突不再拖垮整轮、公开子文件链接统一解析
 - 2.6.7 性能数据：512 MiB 完成校验 3.64 秒 → 0.20 秒，批量 AES 解密约 139 → 553 MB/s，均取自发布说明，页面附发布链接说明测量范围
 - 纯 Canvas 特效：粒子网络 + 下载光束流星、3D 倾斜仿真下载窗口（吞吐曲线 / 配额倒计时）、解密式标题动画
-- 2.6.7 精选更新与原生截图图库；完整支持 `prefers-reduced-motion`；移动端常驻下载条；JSON-LD 结构化数据
+- 2.6.8 精选更新与原生截图图库；完整支持 `prefers-reduced-motion`；移动端常驻下载条；JSON-LD 结构化数据
 
 Canvas 与演示离开视野或页面隐藏时暂停刷新；持续绘制最高 30 FPS，光标光晕到位后停止，滚动计算按帧合并。
 
