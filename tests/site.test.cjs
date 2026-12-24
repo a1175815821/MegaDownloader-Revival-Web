@@ -148,31 +148,56 @@ test('fresh GitHub data, cache reload, language switches, download links and mob
   } finally { await context.close(); }
 });
 
-test('2.6.8 headline keeps its line break through the scramble animation', async () => {
+test('2.6.9 headline keeps its line break through the scramble animation', async () => {
   const { context, page } = await setup({ motion: true });
   try {
     await page.waitForTimeout(2200);
     const zh = await page.locator('.hero h1 .grad-text').evaluate(el => ({ html: el.innerHTML, text: el.textContent }));
     assert.match(zh.html, /<br>/);
-    assert.equal(zh.text, '2.6.8，把该修的修透。');
+    assert.equal(zh.text, '2.6.9，远控升级，全面加固。');
     await page.locator('#langBtn').click();
     await page.waitForTimeout(2200);
     const en = await page.locator('.hero h1 .grad-text').evaluate(el => ({ html: el.innerHTML, text: el.textContent }));
     assert.match(en.html, /<br>/);
-    assert.equal(en.text, '2.6.8.Fixed where it matters.');
+    assert.equal(en.text, '2.6.9.Remote 2.0, hardened.');
   } finally { await context.close(); }
 });
 
-test('2.6.8 fixes appear in the capability matrix, changelog and FAQ', async () => {
+test('2.6.9 features appear in the capability matrix, changelog and FAQ', async () => {
   const { context, page } = await setup({ cache: saved() });
   try {
     await synced(page);
-    assert.equal(await page.locator('.cl-hero').first().locator('.cl-ver').textContent(), 'v2.6.8');
+    assert.equal(await page.locator('.cl-hero').first().locator('.cl-ver').textContent(), 'v2.6.9');
+    assert.equal(await page.locator('.cell', { hasText: 'Web 远控 2.0' }).count(), 1);
+    assert.equal(await page.locator('.cell', { hasText: 'mega:// 按需注册' }).count(), 1);
+    assert.equal(await page.locator('.cell', { hasText: '多线程加速 · 校验提速' }).count(), 1);
+    assert.equal(await page.locator('.cell', { hasText: '流媒体与一整箱工具' }).count(), 1);
     assert.equal(await page.locator('.cell', { hasText: '自动解压 · 事务式' }).count(), 1);
-    assert.equal(await page.locator('.faq-q', { hasText: '删除正在解压的任务' }).count(), 1);
+    assert.equal(await page.locator('.faq-q', { hasText: 'Web 远控 2.0 有什么新变化' }).count(), 1);
+    assert.equal(await page.locator('.faq-q', { hasText: '升级到 2.6.9' }).count(), 1);
     await page.locator('#langBtn').click();
-    assert.equal(await page.locator('.cell', { hasText: 'Transactional auto-extract' }).count(), 1);
-    assert.equal(await page.locator('.faq-q', { hasText: 'deleting an extracting task' }).count(), 1);
+    assert.equal(await page.locator('.cell', { hasText: 'Web remote 2.0' }).count(), 1);
+    assert.equal(await page.locator('.cell', { hasText: 'mega:// is opt-in' }).count(), 1);
+    assert.equal(await page.locator('.cell', { hasText: 'Multi-threaded speed & faster checks' }).count(), 1);
+    assert.equal(await page.locator('.faq-q', { hasText: 'What is new in Web remote 2.0' }).count(), 1);
+  } finally { await context.close(); }
+});
+
+test('capability card animations run only while their card is on screen', async () => {
+  const { context, page } = await setup({ motion: true });
+  try {
+    await synced(page);
+    const first = page.locator('.cell').first();
+    const last = page.locator('.cell').last();
+    assert.equal(await first.evaluate(el => el.classList.contains('anim-on')), false);
+    assert.equal(await first.locator('.mini-visual i').first().evaluate(el => getComputedStyle(el).animationPlayState), 'paused');
+    await first.scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => document.querySelector('.cell').classList.contains('anim-on'));
+    assert.equal(await first.locator('.mini-visual i').first().evaluate(el => getComputedStyle(el).animationPlayState), 'running');
+    await last.scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => [...document.querySelectorAll('.cell')].pop().classList.contains('anim-on'));
+    await page.waitForFunction(() => !document.querySelector('.cell').classList.contains('anim-on'));
+    assert.equal(await first.locator('.mini-visual i').first().evaluate(el => getComputedStyle(el).animationPlayState), 'paused');
   } finally { await context.close(); }
 });
 

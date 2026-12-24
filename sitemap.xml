@@ -3,12 +3,12 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://megadownloader-revival-web.a1175815821.workers.dev/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://megadownloader-revival-web.a1175815821.workers.dev/og.png</image:loc>
-      <image:title>MegaDownloader Revival 2.6.8 — 系统性修复与订阅健壮性</image:title>
+      <image:title>MegaDownloader Revival 2.6.9 — Web 远控 2.0 与全面加固</image:title>
     </image:image>
   </url>
 </urlset>
