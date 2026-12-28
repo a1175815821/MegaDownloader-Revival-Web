@@ -1,11 +1,23 @@
-# Publish only the website and its ownership-verification files.
+# Only the website, font licenses and ownership verification files are public.
 *
+!demo.css
+!demo.js
 !index.html
+!plain.css
+!preferences.js
+!releases.js
+!skypost.css
+!skypost.js
+!art/
+!art/*.png
+!fonts/
+!fonts/*.woff2
+!fonts/OFL*.txt
 !assets/
-!assets/**
+!assets/img/
+!assets/img/*.png
 !og.png
 !robots.txt
 !sitemap.xml
-!_headers
 !google7daa5cd79db808cc.html
 !1374819a22e0f6aee408a901d1393efc.txt

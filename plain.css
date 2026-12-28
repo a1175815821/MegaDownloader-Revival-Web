@@ -1,0 +1,41 @@
+/* The document already contains all the text, native FAQ controls and working links. */
+.language,
+#theme,
+#hamburger,
+.nav-download,
+button[data-dialog],
+.benefit button,
+.subactions,
+.picker-options,
+.earlier,
+.faq-search,
+#categories {
+  display: none;
+}
+#older[hidden] {
+  display: block !important;
+}
+.picker h2 {
+  margin-bottom: 23px;
+}
+@media (max-width: 870px) {
+  .headrow {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 10px 0;
+  }
+  #links {
+    display: flex;
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 4px;
+    font-size: 13px;
+  }
+  #links a {
+    padding: 5px 0;
+  }
+  html {
+    scroll-padding-top: 115px;
+  }
+}
