@@ -14,6 +14,8 @@ button[data-dialog],
 }
 #older[hidden] {
   display: block !important;
+  opacity: 1;
+  translate: none;
 }
 .picker h2 {
   margin-bottom: 23px;
@@ -31,6 +33,9 @@ button[data-dialog],
     justify-content: space-between;
     gap: 4px;
     font-size: 13px;
+    opacity: 1;
+    translate: none;
+    transition: none;
   }
   #links a {
     padding: 5px 0;

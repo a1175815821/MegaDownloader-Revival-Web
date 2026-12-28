@@ -4,6 +4,24 @@ const icon = (name) => '<svg aria-hidden="true"><use href="#' + name + '"/></svg
 const project = 'https://github.com/a1175815821/MegaDownloader-Revival';
 const root = document.documentElement;
 const popup = $('#popup');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let closeTimer;
+function closeView() {
+  if (!popup.open || popup.classList.contains('closing')) return;
+  const finish = () => {
+    clearTimeout(closeTimer);
+    closeTimer = null;
+    popup.classList.remove('closing');
+    popup.close();
+  };
+  if (reducedMotion.matches) return finish();
+  popup.classList.add('closing');
+  closeTimer = setTimeout(finish, 170);
+}
+popup.addEventListener('cancel', (event) => {
+  event.preventDefault();
+  closeView();
+});
 let lang = preferences.read('lang') || (navigator.language.startsWith('zh') ? 'zh' : 'en');
 let latest,
   slide = 0,
@@ -77,10 +95,24 @@ function renderComparison() {
 const viewport = $('#viewport');
 const large = $('#large');
 const zoomButton = $('#zoom');
+function swapImage(img, src) {
+  if (img.getAttribute('src') === src) return;
+  img.classList.remove('zoom-step');
+  img.src = src;
+  img.classList.remove('swap');
+  void img.offsetWidth;
+  img.classList.add('swap');
+}
 function zoomImage(zoom, x = 0.5, y = 0.5) {
+  const changed = viewport.classList.contains('zoomed') !== zoom;
   viewport.classList.toggle('zoomed', zoom);
   zoomButton.setAttribute('aria-pressed', zoom);
   zoomButton.textContent = zoom ? t('适应窗口', 'Fit image') : t('放大查看', 'Zoom in');
+  if (changed) {
+    large.classList.remove('swap', 'zoom-step');
+    void large.offsetWidth;
+    large.classList.add('zoom-step');
+  }
   viewport.scrollLeft = zoom ? x * large.offsetWidth - viewport.clientWidth / 2 : 0;
   viewport.scrollTop = zoom ? y * large.offsetHeight - viewport.clientHeight / 2 : 0;
 }
@@ -88,8 +120,7 @@ zoomButton.onclick = () => zoomImage(!viewport.classList.contains('zoomed'));
 const failedShots = new Set();
 function sourceFor(file) {
   const themes = root.dataset.theme === 'dark' ? ['-dark', '-light'] : ['-light', '-dark'];
-  const variants = ['workbench', 'settings'].includes(file) ? themes : [''];
-  return variants.map((suffix) => 'assets/img/' + file + suffix + '.png').find((src) => !failedShots.has(src));
+  return themes.map((suffix) => 'assets/img/' + file + suffix + '.png').find((src) => !failedShots.has(src));
 }
 $('.monitor img').onerror = (event) => {
   failedShots.add(event.target.getAttribute('src'));
@@ -101,7 +132,7 @@ function showSlide(index) {
   all('.picker-options button').forEach((button, i) => (button.hidden = !sources[i]));
   $('.picker-options').style.setProperty('--columns', available.length);
   if (!available.length) {
-    if (popup.open && popup.dataset.mode === 'lightbox') popup.close();
+    if (popup.open && popup.dataset.mode === 'lightbox') closeView();
     $('.monitor').hidden = true;
     $('#counter').hidden = true;
     $('#caption').textContent = t(
@@ -117,14 +148,14 @@ function showSlide(index) {
   const src = sources[slide];
   const alt = pick(label) + t(' · 简体中文示例界面', ' · sample interface in Chinese');
   const thumb = $('.monitor img');
-  if (thumb.getAttribute('src') !== src) thumb.src = src;
+  swapImage(thumb, src);
   thumb.alt = alt;
   $('#caption').textContent = pick(caption);
   $('#counter').textContent = '0' + (available.indexOf(src) + 1) + ' / 0' + available.length;
   $('#original').href = src;
   $('.monitor').href = src;
   if (popup.open && popup.dataset.mode === 'lightbox') {
-    large.src = src;
+    swapImage(large, src);
     large.alt = alt;
     $('#dialog-title').textContent = pick(label) + ' · ' + $('#counter').textContent;
     zoomImage(viewport.classList.contains('zoomed'), 0, 0);
@@ -409,6 +440,9 @@ const dialogTitles = {
 };
 let disposeDemo;
 function openView(view, page = 0) {
+  clearTimeout(closeTimer);
+  closeTimer = null;
+  popup.classList.remove('closing');
   disposeDemo?.();
   disposeDemo = null;
   popup.dataset.mode = view;
@@ -433,11 +467,12 @@ all('[data-dialog]').forEach((control) => {
 });
 $('.previous').onclick = () => showSlide(slide - 1);
 $('.next').onclick = () => showSlide(slide + 1);
-$('.close').onclick = () => popup.close();
+$('.close').onclick = closeView;
 popup.onclick = (e) => {
-  if (e.target === popup) popup.close();
+  if (e.target === popup) closeView();
 };
 popup.onclose = () => {
+  popup.classList.remove('closing');
   if (popup.open) return;
   disposeDemo?.();
   disposeDemo = null;
@@ -491,7 +526,7 @@ function openSectionLink() {
       if (location.hash === '#performance') popup.scrollTop = popup.scrollHeight;
       break;
     default:
-      if (popup.open) popup.close();
+      if (popup.open) closeView();
   }
 }
 openSectionLink();
