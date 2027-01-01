@@ -863,7 +863,7 @@ h2.center:after {
 .monitor img {
   width: 100%;
   height: auto;
-  aspect-ratio: 1.55;
+  aspect-ratio: 1.7;
   object-fit: contain;
 }
 .monitor img.swap,
@@ -2444,4 +2444,28 @@ html[data-theme='dark'] .sky:before {
   :lang(en) #categories button {
     font-size: 14px;
   }
+}
+
+
+/* The current release has eight screenshot categories. */
+.gallery-note {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.checksums { margin-top: 16px; }
+@media (max-width: 991px) {
+  .gallery-note { grid-column: 1 / -1; grid-row: 2; }
+  .picker-options {
+    grid-row: 3;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .picker > .text-link { grid-row: 1; grid-column: 2; }
+  .picker-options button { white-space: normal; min-height: 38px; }
+}
+@media (max-width: 540px) {
+  .picker-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .picker > .text-link { font-size: 12px; }
 }

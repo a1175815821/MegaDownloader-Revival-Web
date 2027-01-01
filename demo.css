@@ -86,7 +86,7 @@
 }
 .sim .sim-tabs {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
   padding: 3px 3px 18px;
   border-bottom: 2px solid var(--edge);
@@ -279,7 +279,7 @@
 /* Live queue and remote controller */
 .sim .job {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 25% 65px 86px;
+  grid-template-columns: minmax(0, 1fr) 22% 70px 142px;
   font-variant-numeric: tabular-nums;
 }
 .sim .job button {
@@ -431,4 +431,39 @@
   .sim .sim-tabs svg {
     display: none;
   }
+}
+
+
+/* Controls introduced with the 2.7 workspace demo. */
+.sim .sim-job-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+.sim .job[data-state='waiting'] { --bar: #96a6bc; }
+.sim .sim-compare-tools,
+.sim .sim-schedule-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sim :is(.sim-daily, .sim-once):not([hidden]) {
+  display: grid;
+  gap: 12px;
+}
+.sim .sim-once > label:first-child {
+  display: grid;
+  gap: 7px;
+}
+.sim input[type='datetime-local'] {
+  width: 100%;
+  max-width: 320px;
+}
+.sim .sim-compare-tools button,
+.sim .sim-shares button {
+  font-size: 0.9em;
+}
+@container (max-width: 492px) {
+  .sim .sim-job-controls { grid-template-columns: minmax(0, 1fr); }
+  .sim input[type='datetime-local'] { font-size: 16px; }
 }

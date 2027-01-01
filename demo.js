@@ -8,6 +8,8 @@ window.mountDemo = function (container, lang, initialPage = 0) {
     t('我的云盘', 'Drive'),
     t('目录订阅', 'Subscribe'),
     t('手机远控', 'Remote'),
+    t('资源收件箱', 'Inbox'),
+    t('我的合集', 'Collections'),
   ];
   const marks = [
     'M5 0h2v5h5v2H7v5H5V7H0V5h5z',
@@ -17,6 +19,7 @@ window.mountDemo = function (container, lang, initialPage = 0) {
     'M0 0h2v1h2v1h2v1h1v1h1v1h1v1h1v2h1v2h1v2H9v-2H8V8H7V7H6V6H5V5H4V4H2V3H0zM0 5h2v1h2v1h1v1h1v2h1v2H5v-1H4V9H3V8H1V7H0zM0 10h2v2H0z',
     'M2 0h8v12H2zm2 2v7h4V2zm1 8v1h2v-1z',
   ];
+  marks.push(marks[0], marks[3]);
   const icon = (n) =>
     `<svg viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${marks[n]}"/></svg>`;
   const button = (label, cls = '') => `<button type="button" class="${cls}">${label}</button>`;
@@ -33,7 +36,7 @@ window.mountDemo = function (container, lang, initialPage = 0) {
   const root = container.firstElementChild;
   const nav = [...root.querySelectorAll('[role=tab]')];
   const pages = [...root.querySelectorAll('[role=tabpanel]')];
-  const [add, tasks, schedule, drive, subs, remote] = pages;
+  const [add, tasks, schedule, drive, subs, remote, inbox, collections] = pages;
   let current = 0;
   function open(i, focus = true) {
     current = i;
@@ -46,6 +49,8 @@ window.mountDemo = function (container, lang, initialPage = 0) {
     if (i === 2) previewTime();
     if (i === 3) showDrive();
     if (i === 5) paintRemote();
+    if (i === 6) showInbox();
+    if (i === 7) showCollection();
     if (focus) nav[i].focus();
   }
   nav.forEach((tab, i) => {
@@ -93,7 +98,8 @@ window.mountDemo = function (container, lang, initialPage = 0) {
   const taskList = tasks.querySelector('.sim-list');
   tasks.querySelector('.sim-remote').onclick = () => open(5);
   let visibleJobs = [];
-  const isRunning = (file) => !file.paused && file.progress < 100;
+  let focused = null;
+  const isRunning = (file) => !file.paused && file.progress < 100 && (!focused || file === focused);
   function paintTask({ file, row }) {
     const complete = file.progress >= 100;
     const action = complete ? t('重播', 'Replay') : file.paused ? t('继续', 'Resume') : t('暂停', 'Pause');
@@ -101,11 +107,18 @@ window.mountDemo = function (container, lang, initialPage = 0) {
       ? t('已完成', 'Done')
       : file.paused
         ? t('已暂停', 'Paused')
-        : Math.floor(file.progress) + '%';
+        : focused && focused !== file
+          ? t('优先等待', 'Waiting')
+          : Math.floor(file.progress) + '%';
     const control = row.querySelector('button');
     row.querySelector('progress').value = file.progress;
     row.querySelector('.sim-percent').textContent = status;
-    row.dataset.state = complete ? 'done' : file.paused ? 'paused' : 'active';
+    row.dataset.state = complete ? 'done' : file.paused ? 'paused' : focused && focused !== file ? 'waiting' : 'active';
+    const priority = row.querySelector('.sim-focus');
+    priority.disabled = complete || file.paused;
+    priority.setAttribute('aria-pressed', file === focused);
+    priority.textContent = file === focused ? t('结束优先', 'End focus') : t('优先', 'Focus');
+    priority.setAttribute('aria-label', priority.textContent + ' ' + file.name);
     if (control.textContent !== action) {
       control.textContent = action;
       control.setAttribute('aria-label', action + ' ' + file.name);
@@ -119,7 +132,7 @@ window.mountDemo = function (container, lang, initialPage = 0) {
           (file) => `<div class="sim-row job">
       <div class="sim-file">${file.name}<small>${file.path} · ${file.size} MB</small></div>
       <progress max="100" aria-label="${file.name}"></progress>
-      <span class="sim-percent"></span><button type="button"></button>
+      <span class="sim-percent"></span><div class="sim-job-controls"><button type="button"></button><button type="button" class="sim-focus"></button></div>
     </div>`,
         )
         .join('') || empty;
@@ -129,7 +142,12 @@ window.mountDemo = function (container, lang, initialPage = 0) {
       row.querySelector('button').onclick = () => {
         if (file.progress >= 100) file.progress = 0;
         else file.paused = !file.paused;
-        paintTask(job);
+        if (file === focused && file.paused) focused = null;
+        visibleJobs.forEach(paintTask);
+      };
+      row.querySelector('.sim-focus').onclick = () => {
+        focused = focused === file ? null : file;
+        visibleJobs.forEach(paintTask);
       };
       paintTask(job);
       return job;
@@ -169,9 +187,11 @@ window.mountDemo = function (container, lang, initialPage = 0) {
     { name: 'Marina.jpg', size: 6, path: 'Photos / Coast' },
     { name: 'Atlas.zip', size: 80, path: 'Maps / Coast' },
   ];
+  const localLabels = { match: t('路径和大小匹配', 'Path and size match'), missing: t('本地缺失', 'Missing locally'), review: t('冲突待核对', 'Review conflict') };
+  function markLocal(files) { files.forEach((f, i) => f.local = ['match', 'missing', 'review', 'missing'][i % 4]); }
   const label = (f, checked) => `<label class="sim-row">
     <input type="checkbox" ${inQueue(f) ? 'checked disabled' : checked ? 'checked' : ''}>
-    <span class="sim-file">${f.name}</span><span>${inQueue(f) ? t('已入队', 'Queued') : f.size + ' MB'}</span></label>`;
+    <span class="sim-file">${f.name}</span><span>${inQueue(f) ? t('已入队', 'Queued') : f.local ? localLabels[f.local] : f.size + ' MB'}</span></label>`;
   function picker(area, files, selected, tree) {
     const groups = tree ? [...new Set(files.map((f) => f.path))] : [''];
     const list = area.querySelector('.sim-list');
@@ -233,17 +253,39 @@ window.mountDemo = function (container, lang, initialPage = 0) {
     };
   }
   const bar = `<div class="sim-actions"><span role="status"></span>${button(t('加入队列', 'Add to queue'), 'sim-go')}</div>`;
-  function stepOne() {
-    add.innerHTML = `<h3>1 / 2　${t('查看示例链接', 'Review the sample link')}</h3>
-      <p>${t('示例文件夹包含视频和插画。下一步可以按目录或文件选择。', 'This sample folder has videos and illustrations. Choose folders or individual files in the next step.')}</p>
-      <textarea readonly rows="2" aria-label="${t('示例链接', 'Sample link')}">https://mega.nz/folder/SkyPost#sample</textarea>
-      <div class="sim-actions">${button(t('解析示例链接', 'Preview sample files'), 'sim-go')}</div>`;
-    add.querySelector('button').onclick = () => {
-      add.innerHTML = `<div class="sim-heading"><h3>2 / 2　${t('选择文件', 'Select files')}</h3>${button(t('上一步', 'Back'))}</div><div class="sim-list"></div>${bar}`;
-      add.querySelector('button').onclick = stepOne;
-      picker(add, sample, new Set(sample.filter((f, i) => i !== 1 && !inQueue(f))), true);
-      add.querySelector('button').focus();
+  function showPreflight(files = sample) {
+    const selected = new Set(files.filter((f, i) => (f.local ? f.local === 'missing' : i !== 1) && !inQueue(f)));
+    add.innerHTML = '<div class="sim-heading"><h3>2 / 2　' + t('选择文件', 'Select files') + '</h3>' + button(t('上一步', 'Back'), 'sim-back') + '</div>'
+      + '<div class="sim-compare-tools">' + button(t('比对示例文件夹', 'Compare sample folder'), 'sim-compare')
+      + button(t('只勾选缺失项', 'Select missing files'), 'sim-missing') + '</div>'
+      + '<p class="sim-compare-note"></p><div class="sim-list"></div>' + bar;
+    add.querySelector('.sim-back').onclick = stepOne;
+    const missing = add.querySelector('.sim-missing');
+    const note = add.querySelector('.sim-compare-note');
+    missing.disabled = !files.every(f => f.local);
+    const comparisonNote = t('示例目录 D:\\Downloads · 只比对相对路径和大小，不能证明内容相同。', 'Sample folder D:\\Downloads · Compares relative paths and sizes only. File contents are not verified.');
+    if (!missing.disabled) note.textContent = comparisonNote;
+    const render = () => picker(add, files, selected, true);
+    add.querySelector('.sim-compare').onclick = () => {
+      markLocal(files);
+      missing.disabled = false;
+      note.textContent = comparisonNote;
+      render();
     };
+    missing.onclick = () => {
+      selected.clear();
+      files.filter(f => f.local === 'missing' && !inQueue(f)).forEach(f => selected.add(f));
+      render();
+    };
+    render();
+    add.querySelector('.sim-back').focus();
+  }
+  function stepOne() {
+    add.innerHTML = '<h3>1 / 2　' + t('查看示例链接', 'Review the sample link') + '</h3>'
+      + '<p>' + t('先查看目录与总大小，也可以比对本地示例文件夹，只勾选缺失项。', 'Review the folders and total size, then compare a sample local folder and select missing files.') + '</p>'
+      + '<textarea readonly rows="2" aria-label="' + t('示例链接', 'Sample link') + '">https://mega.nz/folder/SkyPost#sample</textarea>'
+      + '<div class="sim-actions">' + button(t('解析示例链接', 'Preview sample files'), 'sim-go') + '</div>';
+    add.querySelector('button').onclick = () => showPreflight();
   }
   stepOne();
   drive.innerHTML = `<div class="sim-heading"><h3>${t('我的云盘', 'My drive')} / Coast</h3>${search(t('搜索云盘', 'Search drive'))}</div><div class="sim-list"></div>${bar}`;
@@ -263,6 +305,15 @@ window.mountDemo = function (container, lang, initialPage = 0) {
   let lastMinute;
   function previewTime() {
     lastMinute = new Date().toTimeString().slice(0, 5);
+    if (!schedule.querySelector('.sim-once').hidden) {
+      const when = schedule.querySelector('[type=datetime-local]').value;
+      const enabled = schedule.querySelector('.sim-once [type=checkbox]').checked;
+      const status = schedule.querySelector('[role=status]');
+      status.textContent = !enabled ? t('预约未启用', 'Schedule disabled')
+        : !when || Date.parse(when) <= Date.now() ? t('请选择未来的预约时间', 'Choose a future start time')
+        : t('将在 ', 'Starts at ') + when.replace('T', ' ') + t('（本地时间）· 仅预览', ' (local time) · preview only');
+      return;
+    }
     const [start, end] = [...schedule.querySelectorAll('[type=time]')].map((input) => input.value);
     const [pause, keep] = schedule.querySelectorAll('[type=checkbox]');
     const status = schedule.querySelector('[role=status]');
@@ -284,6 +335,31 @@ window.mountDemo = function (container, lang, initialPage = 0) {
     const once = keep.checked ? '' : t(' · 仅本次运行', ' · This session only');
     status.textContent = startTime + stop + once;
   }
+  const appointment = new Date(Date.now() + 60 * 60 * 1000);
+  const localAppointment = new Date(appointment.getTime() - appointment.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+  const modes = document.createElement('div');
+  modes.className = 'sim-schedule-modes';
+  modes.setAttribute('role', 'group');
+  modes.setAttribute('aria-label', t('预约方式', 'Schedule mode'));
+  modes.innerHTML = '<button type="button" data-schedule="daily" aria-pressed="true">' + t('每日时段', 'Daily window') + '</button>'
+    + '<button type="button" data-schedule="once" aria-pressed="false">' + t('一次性预约', 'One-time') + '</button>';
+  const daily = document.createElement('div');
+  daily.className = 'sim-daily';
+  while (schedule.firstElementChild && !schedule.firstElementChild.matches('[role=status]')) daily.append(schedule.firstElementChild);
+  const once = document.createElement('div');
+  once.className = 'sim-once';
+  once.hidden = true;
+  once.innerHTML = '<label>' + t('预约时间', 'Start at') + '<input type="datetime-local" value="' + localAppointment + '"></label>'
+    + '<label class="sim-row"><input type="checkbox" checked>' + t('启用预约', 'Enable schedule') + '</label>';
+  schedule.prepend(modes, daily, once);
+  modes.querySelectorAll('button').forEach(btn => btn.onclick = () => {
+    const isDaily = btn.dataset.schedule === 'daily';
+    daily.hidden = !isDaily;
+    once.hidden = isDaily;
+    modes.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === btn));
+    previewTime();
+  });
+
   schedule.oninput = previewTime;
 
   const options = (title, names, multiple = false) =>
@@ -386,6 +462,67 @@ window.mountDemo = function (container, lang, initialPage = 0) {
     };
   });
   slot.replaceChildren(configs[0]);
+  // These records are examples. Pasting here adds a fixed sample, without clipboard access.
+  const shares = [{ name: 'Sky Post', files: sample, favorite: false }];
+  inbox.innerHTML = '<div class="sim-heading"><h3>' + t('资源收件箱', 'Share inbox') + '</h3>'
+    + button(t('粘贴示例分享', 'Paste sample share'), 'sim-paste') + '</div>'
+    + '<p>' + t('自动收集默认关闭。先收集与预检，确认后才创建下载任务。', 'Automatic collection is off by default. Collect and preview first, then confirm before creating downloads.') + '</p>'
+    + '<div class="sim-list sim-shares"></div><div class="sim-actions"><span role="status"></span>'
+    + button(t('查看我的合集', 'Open collections'), 'sim-collections') + '</div>';
+  inbox.querySelector('.sim-paste').onclick = () => {
+    shares.push({ name: 'Coast Archive', files: archives, favorite: false });
+    inbox.querySelector('.sim-paste').disabled = true;
+    showInbox();
+  };
+  inbox.querySelector('.sim-collections').onclick = () => open(7);
+  function showInbox() {
+    inbox.querySelector('.sim-shares').innerHTML = shares.map((share, i) => '<div class="sim-row">'
+      + '<div class="sim-file">' + share.name + '<small>' + share.files.length + t(' 个示例文件', ' sample files') + '</small></div>'
+      + '<button type="button" class="sim-star" data-share="' + i + '" aria-pressed="' + share.favorite + '" aria-label="'
+      + t('收藏 ', 'Favorite ') + share.name + '">' + (share.favorite ? '★' : '☆') + '</button>'
+      + '<button type="button" class="sim-preview" data-share="' + i + '">' + t('预检', 'Preview') + '</button></div>').join('');
+    inbox.querySelector('[role=status]').textContent = t('已收集 ' + shares.length + ' 条 · 下载任务需单独确认', shares.length + ' collected · downloads need confirmation');
+    inbox.querySelectorAll('.sim-star').forEach(btn => btn.onclick = () => {
+      const i = Number(btn.dataset.share);
+      shares[i].favorite = !shares[i].favorite;
+      showInbox();
+      inbox.querySelectorAll('.sim-star')[i].focus();
+    });
+    inbox.querySelectorAll('.sim-preview').forEach(btn => btn.onclick = () => {
+      open(0, false);
+      showPreflight(shares[Number(btn.dataset.share)].files);
+    });
+  }
+  let compared = false;
+  collections.innerHTML = '<div class="sim-heading"><h3>Sky Post / ' + t('我的合集', 'Collection') + '</h3>'
+    + button(t('重新比对示例目录', 'Recheck sample folder'), 'sim-compare') + '</div>'
+    + '<p>' + t('在合集里查看文件，再把已入队的缺失项优先下完。', 'Review collection files and focus on missing items already in the queue.') + '</p>'
+    + '<div class="sim-list"></div><p role="status"></p><div class="sim-actions">'
+    + button(t('预检缺失文件', 'Preview missing files'), 'sim-review')
+    + button(t('优先下载缺失项', 'Prioritize missing'), 'sim-prioritize sim-go') + '</div>';
+  collections.querySelector('.sim-compare').onclick = () => { markLocal(sample); compared = true; showCollection(); };
+  collections.querySelector('.sim-review').onclick = () => { markLocal(sample); compared = true; open(0, false); showPreflight(); };
+  const eligible = () => compared ? sample.filter(f => f.local === 'missing')
+    .map(f => queue.find(job => job.name === f.name && !job.paused && job.progress < 100)).filter(Boolean) : [];
+  collections.querySelector('.sim-prioritize').onclick = () => {
+    const first = eligible()[0];
+    if (!first) return;
+    focused = first;
+    query.value = '';
+    open(1);
+  };
+  function showCollection() {
+    collections.querySelector('.sim-list').innerHTML = sample.map(file => '<div class="sim-row"><span class="sim-file">'
+      + file.name + '<small>' + file.path + '</small></span><span>'
+      + (compared ? localLabels[file.local] : t('尚未比对', 'Not compared')) + '</span></div>').join('');
+    const missing = sample.filter(f => f.local === 'missing').length;
+    collections.querySelector('[role=status]').textContent = !compared
+      ? t('请选择示例目录进行比对。', 'Choose the sample folder to compare.')
+      : t('缺失 ' + missing + ' 项。匹配只依据路径和大小，冲突项需核对。', missing + ' missing. Matches use paths and sizes only. Review conflicts.')
+        + (eligible().length ? '' : t(' 请先预检并入队，已暂停的任务需手动继续。', ' Preview and queue missing files first. Resume paused tasks manually.'));
+    collections.querySelector('.sim-prioritize').disabled = !eligible().length;
+  }
+
   // This panel and the queue share the same in-memory sample transfers.
   remote.innerHTML = `<div class="sim-device">
     <img src="art/remote.png" alt="" width="56" height="50">
@@ -415,6 +552,7 @@ window.mountDemo = function (container, lang, initialPage = 0) {
   };
   toggleAll.onclick = () => {
     const pause = queue.some(isRunning);
+    focused = null;
     const replay = queue.every((f) => f.progress === 100);
     for (const file of queue) {
       if (replay) file.progress = 0;
@@ -425,7 +563,8 @@ window.mountDemo = function (container, lang, initialPage = 0) {
   function paintRemote() {
     const running = queue.filter(isRunning).length;
     const done = queue.filter((f) => f.progress === 100).length;
-    const paused = queue.length - running - done;
+    const paused = queue.filter(f => f.paused && f.progress < 100).length;
+    const waiting = queue.length - running - paused - done;
     const total = queue.reduce((sum, f) => sum + f.size, 0);
     const received = queue.reduce((sum, f) => sum + (f.progress * f.size) / 100, 0);
     const progress = Math.floor((received / total) * 100);
@@ -436,8 +575,9 @@ window.mountDemo = function (container, lang, initialPage = 0) {
       `下载中 ${running} · 已暂停 ${paused} · 已完成 ${done}`,
       `${running} active · ${paused} paused · ${done} done`,
     );
-    if (summary !== status.textContent) {
-      status.textContent = summary;
+    const display = summary + (waiting ? t(' · 等待优先任务 ' + waiting, ' · ' + waiting + ' waiting for focus') : '');
+    if (display !== status.textContent) {
+      status.textContent = display;
       toggleAll.textContent = running
         ? t('全部暂停', 'Pause all')
         : paused
@@ -457,6 +597,7 @@ window.mountDemo = function (container, lang, initialPage = 0) {
     for (const file of running) {
       file.progress = Math.min(100, file.progress + (100 * speed) / running.length / file.size);
     }
+    if (focused && focused.progress >= 100) focused = null;
     if (current === 1) visibleJobs.forEach(paintTask);
     if (current === 5) paintRemote();
   }, 1000);

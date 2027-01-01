@@ -31,30 +31,93 @@ const pick = (pair) => t(...pair);
 
 const screenshots = [
   [
-    'workbench',
-    ['下载队列', 'Queue'],
-    ['在同一窗口查看任务分组、速度和进度。', 'See packages, transfer rates and progress together.'],
+    "workspace",
+    [
+      "传输中心",
+      "Transfers"
+    ],
+    [
+      "全新传输中心，集中查看速度、队列与分块进度。",
+      "See transfer rates, the queue and chunk progress in the new workspace."
+    ]
   ],
   [
-    'preflight',
-    ['文件选择', 'Files'],
-    ['展开分享目录，只勾选要下载的文件。', 'Open a shared folder and pick just the files you want.'],
+    "workspace-inbox",
+    [
+      "资源收件箱",
+      "Inbox"
+    ],
+    [
+      "收集分享、收藏或重新检查，确认后才创建下载任务。",
+      "Collect, favorite and recheck shares. Confirm before creating downloads."
+    ]
   ],
   [
-    'mega-drive',
-    ['我的云盘', 'Drive'],
-    ['搜索云盘文件，保留云端目录结构。', 'Search your drive and preserve its folder structure.'],
+    "workspace-collection",
+    [
+      "我的合集",
+      "Collections"
+    ],
+    [
+      "按合集浏览文件，重新核对本地目录并优先补齐缺失项。",
+      "Browse a collection, recheck its local folder and prioritize missing files."
+    ]
   ],
   [
-    'mega-account',
-    ['账号管理', 'Accounts'],
-    ['管理多个账号，按任务选择下载身份。', 'Manage multiple accounts and choose one for each task.'],
+    "workspace-preflight",
+    [
+      "本地比对",
+      "Compare"
+    ],
+    [
+      "按相对路径与大小比对。只勾选缺失项，冲突文件留待核对。",
+      "Compare paths and sizes. Select missing files and review conflicts separately."
+    ]
   ],
   [
-    'settings',
-    ['应用设置', 'Settings'],
-    ['调整下载目录、语言和其他常用设置。', 'Choose a download folder, language and other preferences.'],
+    "workspace-drive",
+    [
+      "我的云盘",
+      "Drive"
+    ],
+    [
+      "浏览账号云盘，搜索文件并批量选择下载。",
+      "Browse your drive, search files and select downloads in batches."
+    ]
   ],
+  [
+    "workspace-subscriptions",
+    [
+      "目录订阅",
+      "Subscriptions"
+    ],
+    [
+      "订阅云盘或公开目录，查看检查结果与新增文件。",
+      "Subscribe to drive or public folders and review new-file reports."
+    ]
+  ],
+  [
+    "workspace-schedule",
+    [
+      "定时下载",
+      "Schedule"
+    ],
+    [
+      "每天或一次性预约，在同一页调整日期、时间与启用状态。",
+      "Set a daily or one-time schedule with the date, time and enabled state together."
+    ]
+  ],
+  [
+    "workspace-settings",
+    [
+      "应用设置",
+      "Settings"
+    ],
+    [
+      "搜索设置，预览主题和强调色，保存后应用修改。",
+      "Search settings, preview the theme and accent, then save your changes."
+    ]
+  ]
 ];
 const currentHighlight = $('#history .tag b').textContent;
 all('.benefit button').forEach((btn) => (btn.onclick = () => openView('demo', Number(btn.dataset.page))));
@@ -119,7 +182,9 @@ function zoomImage(zoom, x = 0.5, y = 0.5) {
 zoomButton.onclick = () => zoomImage(!viewport.classList.contains('zoomed'));
 const failedShots = new Set();
 function sourceFor(file) {
-  const themes = root.dataset.theme === 'dark' ? ['-dark', '-light'] : ['-light', '-dark'];
+  const themes = file === 'workspace'
+    ? (root.dataset.theme === 'dark' ? ['-dark', '-light'] : ['-light', '-dark'])
+    : [''];
   return themes.map((suffix) => 'assets/img/' + file + suffix + '.png').find((src) => !failedShots.has(src));
 }
 $('.monitor img').onerror = (event) => {
@@ -287,9 +352,12 @@ function renderRelease() {
   edition.querySelector('b').textContent = version ?? curated;
   edition.querySelector('.edition-label').textContent = different
     ? t('查看发布说明', 'Release notes')
-    : t('Web 远控 2.0', 'Web Remote 2.0');
+    : t('全新传输中心', 'New workspace');
   edition.href = different ? project + '/releases/latest' : '#changelog';
   edition.querySelector('use').setAttribute('href', different ? '#open' : '#right');
+  const checksums = $('.checksums');
+  checksums.hidden = !latest.checksums;
+  if (latest.checksums) checksums.href = latest.checksums.url;
   const missing = [];
   for (const link of all('[data-file]')) {
     const file = latest[link.dataset.file];
@@ -333,7 +401,7 @@ function setLanguage(value) {
   lang = value;
   root.lang = t('zh-CN', 'en');
   document.title =
-    'MegaDownloader Revival · ' +
+    'MegaDownloader Revival ' + currentHighlight.slice(1) + ' · ' +
     t('开源的 Windows 版 MEGA 下载器', 'Open-source MEGA downloader for Windows');
   bilingual.forEach(([el, cn]) => (el.textContent = t(cn, el.dataset.en)));
   labels.forEach(([el, cn]) => el.setAttribute('aria-label', t(cn, el.dataset.label)));

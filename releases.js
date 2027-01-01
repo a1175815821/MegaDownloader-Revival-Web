@@ -5,7 +5,8 @@
   const api = 'https://api.github.com/repos/' + repo;
   const releases = 'https://github.com/' + repo + '/releases';
   const cacheKey = 'github.v3';
-  const filenames = { exe: 'MegaDownloader.exe', zip: 'MegaDownloader-Revival-win-x86.zip' };
+  const curated = document.querySelector('#history .tag b').textContent.trim();
+  const filenames = { exe: 'MegaDownloader.exe', zip: 'MegaDownloader-Revival-win-x86.zip', checksums: 'SHA256SUMS.txt' };
   const minute = 60_000;
 
   async function request(path) {
@@ -68,6 +69,7 @@
       published: data.published_at,
       exe: packageInfo(data.assets, 'exe'),
       zip: packageInfo(data.assets, 'zip'),
+      checksums: packageInfo(data.assets, 'checksums'),
     };
   }
 
@@ -84,6 +86,8 @@
     } catch {
       // Rebuild an incomplete cache with the next successful response.
     }
+    // A website release should refresh older metadata even inside the six-hour cache.
+    if (cache.release?.curated !== curated) delete cache.release;
     let timer,
       busy = false;
     const retries = new Map();
@@ -96,6 +100,7 @@
         published: release?.published ?? null,
         exe: release ? release.exe : directLink('exe'),
         zip: release ? release.zip : directLink('zip'),
+        checksums: release ? release.checksums : directLink('checksums'),
         stars: cache.stars?.value ?? null,
         downloads: cache.downloads?.value ?? null,
         status,
@@ -113,6 +118,7 @@
             try {
               const value = await load();
               cache[key] = { value, time: Date.now() };
+              if (key === 'release') cache[key].curated = curated;
               retries.delete(key);
               preferences.write(cacheKey, JSON.stringify(cache));
             } catch (error) {

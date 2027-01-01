@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>MegaDownloader Revival · 开源的 Windows 版 MEGA 下载器</title>
+    <title>MegaDownloader Revival 2.7.0 · 开源的 Windows 版 MEGA 下载器</title>
     <meta
       name="description"
-      content="免费下载 MegaDownloader Revival。批量添加 MEGA 链接，选择文件，定时下载，通过手机管理下载队列。适用于 Windows 7 SP1 及以上版本。"
+      content="免费下载 MegaDownloader Revival 2.7.0。全新传输中心、资源收件箱、合集与本地文件比对，支持断点续传和手机远控。适用于 Windows 7 SP1+ 与 .NET Framework 4.8。"
     />
     <meta name="theme-color" content="#fffbee" />
     <link rel="canonical" href="https://megadownloader-revival-web.a1175815821.workers.dev/" />
@@ -15,22 +15,22 @@
     <meta property="og:locale" content="zh_CN" />
     <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="MegaDownloader Revival" />
+    <meta property="og:title" content="MegaDownloader Revival 2.7.0 · 全新传输中心" />
     <meta
       property="og:description"
-      content="免费开源的 Windows 版 MEGA 下载器，支持断点续传、云盘订阅和手机远控。"
+      content="全新传输中心、资源收件箱与合集，入队前比对本地文件。免费开源，支持断点续传、云盘订阅与手机远控。"
     />
     <meta
       property="og:image"
-      content="https://megadownloader-revival-web.a1175815821.workers.dev/og.png?v=skypost"
+      content="https://megadownloader-revival-web.a1175815821.workers.dev/og.png?v=2.7.0"
     />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="MegaDownloader Revival 像素猫飞越海岸" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="MegaDownloader Revival · MEGA downloader for Windows" />
-    <meta name="twitter:description" content="Queue MEGA links, choose files, schedule downloads and manage the queue from your phone. Free and open source." />
-    <meta name="twitter:image" content="https://megadownloader-revival-web.a1175815821.workers.dev/og.png?v=skypost" />
+    <meta name="twitter:title" content="MegaDownloader Revival 2.7.0 · A new transfer workspace" />
+    <meta name="twitter:description" content="Discover the new transfer workspace, share inbox, collections and local file comparison. Free and open source for Windows." />
+    <meta name="twitter:image" content="https://megadownloader-revival-web.a1175815821.workers.dev/og.png?v=2.7.0" />
     <meta name="twitter:image:alt" content="The MegaDownloader Revival pixel cat flying over the coast" />
     <link rel="icon" type="image/png" href="art/packet.png" />
     <link rel="preload" as="font" type="font/woff2" href="fonts/jersey.woff2" crossorigin />
@@ -44,9 +44,11 @@
         "@type": "SoftwareApplication",
         "name": "MegaDownloader Revival",
         "alternateName": "MegaDownloader",
+        "softwareVersion": "2.7.0",
+        "releaseNotes": "https://github.com/a1175815821/MegaDownloader-Revival/releases/tag/v2.7.0",
         "url": "https://megadownloader-revival-web.a1175815821.workers.dev/",
-        "image": "https://megadownloader-revival-web.a1175815821.workers.dev/og.png?v=skypost",
-        "description": "免费开源的 Windows 版 MEGA 下载器，支持批量下载、断点续传、云盘订阅和手机远控。",
+        "image": "https://megadownloader-revival-web.a1175815821.workers.dev/og.png?v=2.7.0",
+        "description": "免费开源的 Windows 版 MEGA 下载器，提供传输中心、资源收件箱、合集、本地文件比对、云盘订阅和手机远控。",
         "codeRepository": "https://github.com/a1175815821/MegaDownloader-Revival",
         "isAccessibleForFree": true,
         "inLanguage": ["zh-CN", "en"],
@@ -187,8 +189,8 @@
           <div class="lead">
             <a class="edition" href="#changelog">
               <span class="light"></span>
-              <b>v2.6.9</b>
-              <span class="edition-label">Web 远控 2.0</span>
+              <b>v2.7.0</b>
+              <span class="edition-label">全新传输中心</span>
               <svg><use href="#right" /></svg>
             </a>
             <h1>
@@ -203,8 +205,8 @@
                 为 Windows 打造的开源 MEGA 下载器。
               </span>
               <br />
-              <span data-en="Resume transfers and manage your queue from your phone.">
-                多线程下载、断点续传，手机也能管理队列。
+              <span data-en="Collect shares, compare local files and queue what’s missing.">
+                收集分享、比对本地文件，让下载井然有序。
               </span>
             </p>
             <div class="actions">
@@ -257,9 +259,9 @@
           <div class="benefits" id="benefits">
             <article class="benefit">
               <img src="art/speed.png" alt="" width="72" height="65" />
-              <h3 data-en="Parallel transfers">多线程下载</h3>
-              <p data-en="Set a speed limit for each file and resume interrupted transfers.">
-                多个线程同时传输，按任务限速。网络中断后可从断点继续。
+              <h3 data-en="Transfer workspace">全新传输中心</h3>
+              <p data-en="See speeds, progress and task details together. Focus on one transfer while the others wait.">
+                速度、分块进度与任务详情集中查看。需要时优先下完一个任务。
               </p>
               <button class="text-link" data-page="1" aria-haspopup="dialog">
                 <span data-en="Try the queue">管理下载队列</span>
@@ -268,23 +270,23 @@
             </article>
             <article class="benefit">
               <img src="art/folder.png" alt="" width="72" height="65" />
-              <h3 data-en="Batch selection">批量选择文件</h3>
-              <p data-en="Paste multiple links, choose files and check their total size before you start.">
-                批量粘贴链接，按目录勾选文件。入队前可查看文件总大小。
+              <h3 data-en="Compare local files">比对本地文件</h3>
+              <p data-en="Compare relative paths and file sizes before queuing. Select missing files and review conflicts.">
+                入队前按相对路径和大小比对，快速勾选缺失项，单独核对冲突。
               </p>
               <button class="text-link" data-page="0" aria-haspopup="dialog">
-                <span data-en="Choose files">试选文件</span>
+                <span data-en="Compare a folder">体验文件比对</span>
                 <svg aria-hidden="true"><use href="#right" /></svg>
               </button>
             </article>
             <article class="benefit">
               <img src="art/cloudbox.png" alt="" width="72" height="65" />
-              <h3 data-en="Subscriptions">云盘与订阅</h3>
-              <p data-en="Check folders on a schedule. Queue new files automatically or review them first.">
-                定时检查云盘或公开目录。新文件可自动入队，也能先确认。
+              <h3 data-en="Inbox &amp; collections">收件箱与合集</h3>
+              <p data-en="Keep shares in your inbox, confirm before downloading and check what is missing from a collection.">
+                先收藏分享，确认后再下载。在合集中查看文件，随时检查本地缺失。
               </p>
-              <button class="text-link" data-page="4" aria-haspopup="dialog">
-                <span data-en="Subscribe">设置订阅</span>
+              <button class="text-link" data-page="6" aria-haspopup="dialog">
+                <span data-en="Open the inbox">打开资源收件箱</span>
                 <svg aria-hidden="true"><use href="#right" /></svg>
               </button>
             </article>
@@ -312,6 +314,7 @@
         <div class="wrap showcase">
           <div class="picker">
             <h2 data-en="A closer look">界面预览</h2>
+            <p class="gallery-note" data-en="v2.7.0 app screenshots with offline sample data.">v2.7.0 真实界面 · 离线示例数据</p>
             <div
               class="picker-options"
               role="group"
@@ -325,17 +328,17 @@
           </div>
           <figure>
             <a
-              href="assets/img/workbench-light.png"
+              href="assets/img/workspace-light.png"
               class="monitor"
               data-dialog="lightbox"
               aria-label="放大截图"
               data-label="Enlarge screenshot"
             >
               <img
-                src="assets/img/workbench-light.png"
-                alt="下载队列"
-                width="1196"
-                height="759"
+                src="assets/img/workspace-light.png"
+                alt="2.7.0 传输中心"
+                width="1360"
+                height="800"
                 loading="lazy"
               />
               <span>
@@ -343,7 +346,7 @@
               </span>
             </a>
             <figcaption>
-              <span id="caption" aria-live="polite">在同一窗口查看任务分组、速度和进度。</span>
+              <span id="caption" aria-live="polite">全新传输中心，集中查看速度、队列与分块进度。</span>
               <small id="counter"></small>
             </figcaption>
           </figure>
@@ -364,6 +367,23 @@
             </a>
           </div>
           <div id="history">
+            <article class="release">
+              <div class="tag">
+                <b>v2.7.0</b>
+                <time datetime="2027-01-01">2027-01-01</time>
+              </div>
+              <div>
+                <h3>
+                  <a href="https://github.com/a1175815821/MegaDownloader-Revival/releases/tag/v2.7.0" target="_blank" rel="noopener">
+                    <span data-en="A new workspace, inbox and local file comparison">全新传输中心、资源收件箱与本地比对</span>
+                    <svg aria-hidden="true"><use href="#open" /></svg>
+                  </a>
+                </h3>
+                <p class="copy" data-en="The WPF workspace is now the default. Collect shares in the inbox, browse collections, compare local folders and prioritize missing files. Choose a single EXE or a separately built portable folder. Right-click menus, same-name downloads and streaming link refreshes are fixed.">
+                  默认使用全新 WPF 传输中心，新增资源收件箱、合集和本地文件夹比对，可优先下载缺失项。分别提供单 EXE 与独立编译的文件夹便携版，并修复右键菜单、同名文件完成和串流链接刷新问题。
+                </p>
+              </div>
+            </article>
             <article class="release">
               <div class="tag">
                 <b>v2.6.9</b>
@@ -415,6 +435,12 @@
                 </p>
               </div>
             </article>
+          </div>
+          <button class="earlier" aria-expanded="false" aria-controls="older">
+            <span data-en="Earlier releases">查看更多历史版本</span>
+            <svg class="caret"><use href="#right" /></svg>
+          </button>
+          <div id="older" hidden>
             <article class="release">
               <div class="tag">
                 <b>v2.6.7</b>
@@ -442,12 +468,6 @@
                 </p>
               </div>
             </article>
-          </div>
-          <button class="earlier" aria-expanded="false" aria-controls="older">
-            <span data-en="Earlier releases">查看更多历史版本</span>
-            <svg class="caret"><use href="#right" /></svg>
-          </button>
-          <div id="older" hidden>
             <article class="release">
               <div class="tag">
                 <b>v2.6.6</b>
@@ -571,11 +591,8 @@
           <div id="questions">
             <details id="answer-0" data-topic="0">
               <summary data-en="Should I choose EXE or ZIP?">应该下载 EXE 还是 ZIP？</summary>
-              <p
-                data-en="Both run without installation or administrator rights. Choose EXE to run one file directly, or extract ZIP to keep the program in a folder of your choice."
-              >
-                两种包都免安装，也无需管理员权限。想直接运行就选 EXE，想自己管理程序目录就选
-                ZIP，解压后再打开。
+              <p data-en="EXE is the single-file edition and runs directly. Since 2.7.0, ZIP is a separately built portable folder. Extract it in full and keep all bundled files together. Do not copy only its EXE. Neither edition needs installation.">
+                EXE 是单文件版，下载后直接运行。2.7.0 起，ZIP 是独立编译的文件夹便携版，需完整解压并保留随包文件，不能只复制其中的 EXE。两种方式都免安装。
               </p>
             </details>
             <details id="answer-1" data-topic="0">
@@ -589,20 +606,14 @@
             </details>
             <details id="answer-2" data-topic="0">
               <summary data-en="Will I lose my queue when I upgrade?">升级后需要重建下载队列吗？</summary>
-              <p
-                data-en="Close the app before replacing the EXE or extracting the new ZIP. Settings and queue data live in %LOCALAPPDATA%\MegaDownloader\. Progress and language preferences carry over."
-              >
-                先关闭应用，再替换 EXE 或解压新版 ZIP。设置和队列保存在
-                %LOCALAPPDATA%\MegaDownloader\，下载进度和语言选择会保留。
+              <p data-en="Close the app first. Replace the old EXE for the single-file edition, or replace all program files for the ZIP portable folder. Settings and the queue are stored in %LOCALAPPDATA%\MegaDownloader\ and are preserved during upgrades. Both interfaces share them.">
+                先关闭应用。单文件版替换旧 EXE，ZIP 文件夹版需完整替换程序文件。设置和队列保存在 %LOCALAPPDATA%\MegaDownloader\，升级程序文件不会清除，两种界面也共用同一份队列和设置。
               </p>
             </details>
             <details id="answer-3" data-topic="0">
               <summary data-en="Does it run on 32-bit Windows?">可以在 32 位 Windows 上运行吗？</summary>
-              <p
-                data-en="You can download public links anonymously on 32-bit Windows. Signing in and accessing private files require 64-bit Windows. Both packages include the account module."
-              >
-                32 位系统可以匿名下载公开链接。登录账号、访问私有文件等功能需要 64 位
-                Windows，两种发布包均已包含账号模块。
+              <p data-en="32-bit Windows supports anonymous public downloads. Sign-in and private files require 64-bit Windows. Loading the account module on Windows 7 also requires KB2533623 or a later update. Both editions include the module.">
+                32 位 Windows 可以匿名下载公开链接。登录账号和访问私有文件需要 64 位 Windows。Windows 7 加载账号模块还需要 KB2533623 或后续更新，两种发布包均包含账号模块。
               </p>
             </details>
             <details id="answer-4" data-topic="1">
@@ -702,11 +713,8 @@
             </details>
             <details id="answer-14" data-topic="3">
               <summary data-en="How do I use the system language?">怎么让语言跟随系统？</summary>
-              <p
-                data-en="Choose Settings → General → Language → Follow system. Save and restart. The desktop app supports 11 languages and Web Remote uses the same selection."
-              >
-                在「设置 → 一般 → 语言」中选择「跟随系统」，保存并重启。桌面端支持 11
-                种语言，远控页面也会使用相同的语言。
+              <p data-en="Choose Settings → General → Language → Follow system. Save and restart. The desktop app supports 11 languages and Web Remote uses the same selection.">
+                在「设置 → 常规 → 语言」中选择「跟随系统」，保存并重启。桌面端支持 11 种语言，远控页面也会使用相同的语言。
               </p>
             </details>
             <details id="answer-15" data-topic="3">
@@ -717,6 +725,36 @@
                 data-en="The app retries automatically. Keep any pending edits and save again after recovery finishes."
               >
                 程序会自动重试。请保留正在修改的内容，等恢复完成后再保存，以免覆盖原有配置。
+              </p>
+            </details>
+            <details id="answer-16" data-topic="0">
+              <summary data-en="How do I switch to the classic interface?">如何切回经典界面？</summary>
+              <p data-en="Choose Tools → Switch to classic in the new workspace, or Options → Use new interface in classic mode. Launch with --classic for a temporary classic session. Both interfaces share the queue and settings.">
+                在新版选择「工具 → 切回经典界面」，经典版中选择「选项 → 使用新版界面」。启动参数 --classic 可临时进入经典版，两种界面共用队列和应用设置。
+              </p>
+            </details>
+            <details id="answer-17" data-topic="1">
+              <summary data-en="Does local comparison verify file contents?">本地比对能确认文件内容相同吗？</summary>
+              <p data-en="Comparison reads metadata and checks relative paths and byte counts. It does not prove that file contents are identical. Select missing files skips conflicts, possible renames, unknown sizes and unreadable files for manual review.">
+                比对只读取元数据，按相对路径和字节数判断，不能证明内容相同。「只勾选缺失项」会跳过冲突、疑似改名、大小未知或无法读取的文件，这些项目需人工核对。
+              </p>
+            </details>
+            <details id="answer-18" data-topic="1">
+              <summary data-en="How do I download missing files into the compared folder?">如何把缺失文件补到已比对的目录？</summary>
+              <p data-en="Comparing a folder keeps the existing download destination. To fill that folder, use Download to this folder and check the path and Create folder option. Collections can also recheck local files and prioritize downloadable missing items already in the queue.">
+                单纯比对会保留原下载位置。需要直接补齐所选目录时，请使用「下载到此目录」，再核对路径与「创建目录」选项。我的合集中也能重新比对，并优先执行已入队的可下载缺失项。
+              </p>
+            </details>
+            <details id="answer-19" data-topic="2">
+              <summary data-en="Does the inbox download copied shares automatically?">收件箱会自动下载剪贴板里的分享吗？</summary>
+              <p data-en="No. Automatic collection is off by default. Silent collection is a separate option after enabling clipboard monitoring. Paste or drop shares manually, review their public metadata and confirm before creating downloads. The inbox holds up to 2,000 entries.">
+                不会。自动收集默认关闭，启用剪贴板监听后还需单独开启静默收集。收件箱可手动粘贴或拖入分享，在后台检查公开元数据，确认后才会创建下载任务，最多保留 2,000 条记录。
+              </p>
+            </details>
+            <details id="answer-20" data-topic="1">
+              <summary data-en="Does task focus override a manual pause?">「优先下完这个」会覆盖手动暂停吗？</summary>
+              <p data-en="No. Other transfers wait while the focused task runs. Ending focus or completing that task restores normal scheduling. Manually paused tasks stay paused.">
+                不会。优先任务运行时，其他任务暂时等待。结束专注或任务完成后恢复原调度，手动暂停的任务仍保持暂停。
               </p>
             </details>
           </div>
@@ -750,7 +788,7 @@
     <footer>
       <div class="wrap">
         <div class="credit">
-          <span>MIT © 2018 Andres Soliño · Revival © 2026 Contributors</span>
+          <span>MIT © 2018 Andres Soliño · Revival © 2026–2027 Contributors</span>
           <a href="#top">
             <span data-en="Back to top">回到顶部</span>
             <svg><use href="#right" /></svg>
@@ -800,18 +838,19 @@
           >
             <img src="art/zip.png" alt="" />
             <span>
-              <b data-en="Portable folder · ZIP">便携版 · ZIP</b>
-              <small data-en="Extract the folder, then run the app.">解压到任意目录后运行。</small>
+              <b data-en="Portable folder · ZIP">文件夹便携版 · ZIP</b>
+              <small data-en="Extract all files and keep the folder together.">完整解压，保留所有随包文件。</small>
             </span>
             <span class="size"></span>
             <svg><use href="#down" /></svg>
           </a>
           <p id="package-note" role="status" hidden></p>
+          <p class="support" data-en="Upgrading? Close the app. Replace the EXE, or all files in the portable folder. Your settings and queue are preserved.">升级前请关闭应用。替换单文件 EXE，或完整替换文件夹版程序文件，设置与下载队列会保留。</p>
           <p
             class="support"
-            data-en="Requires Windows 7 SP1 or later and .NET Framework 4.8. Account features require 64-bit Windows."
+            data-en="Requires Windows 7 SP1+ and .NET Framework 4.8. Account features need 64-bit Windows, plus KB2533623 or a later update on Windows 7."
           >
-            系统要求为 Windows 7 SP1+ 和 .NET Framework 4.8。使用账号需 64 位 Windows。
+            需要 Windows 7 SP1+ 和 .NET Framework 4.8。账号功能需 64 位 Windows，Windows 7 还需 KB2533623 或后续更新。
           </p>
           <a
             class="text-link"
@@ -822,11 +861,15 @@
             <span data-en="View the release on GitHub">在 GitHub 查看发布详情</span>
             <svg><use href="#open" /></svg>
           </a>
+          <a class="text-link checksums" href="https://github.com/a1175815821/MegaDownloader-Revival/releases/latest/download/SHA256SUMS.txt" target="_blank" rel="noopener">
+            <span data-en="Download SHA256SUMS.txt">下载 SHA256SUMS.txt 校验清单</span>
+            <svg><use href="#open" /></svg>
+          </a>
           <p id="sync" role="status"></p>
         </div>
         <div data-view="demo" hidden>
-          <p class="info" data-en="Demo only. No files are transferred or saved.">
-            仅使用示例数据，不会传输或保存文件。
+          <p class="info" data-en="Sample workflows. No files are transferred or saved.">
+            用示例数据体验流程，不会传输或保存文件。
           </p>
           <div id="simulation"></div>
         </div>
